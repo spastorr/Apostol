@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostol - Spiritual Companion</title>
+
+    <!-- External Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Modular CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="main-nav glassy">
+            <a class="nav-item active" data-target="page-inicio">
+                <i class="fa-solid fa-house"></i>
+                <span class="nav-text">Inicio</span>
+            </a>
+            <a class="nav-item" data-target="page-lecturas">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span class="nav-text">Lecturas</span>
+            </a>
+            <a class="nav-item" data-target="page-oraciones">
+                <i class="fa-solid fa-cross"></i>
+                <span class="nav-text">Oraciones</span>
+            </a>
+            <a class="nav-item" data-target="page-examen">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span class="nav-text">Examen</span>
+            </a>
+            <a class="nav-item" data-target="page-noticias">
+                <i class="fa-regular fa-newspaper"></i>
+                <span class="nav-text">Noticias</span>
+            </a>
+            <a class="nav-item" data-target="page-favoritos">
+                <i class="fa-solid fa-heart"></i>
+                <span class="nav-text">Favoritos</span>
+            </a>
+            <a class="nav-item" data-target="page-menu">
+                <i class="fa-solid fa-bars"></i>
+                <span class="nav-text">Menú</span>
+            </a>
+        </nav>
+
+
+
+        <div class="main-content-wrapper">
+            <!-- Inicio Page -->
+            <main class="page-content active" id="page-inicio" data-color="var(--bg-inicio)">
+                <div class="page-header">
+                    <h2>Bienvenido a Apostol</h2>
+                    <p>Tu compañero espiritual católico para el día a día.</p>
+                </div>
+
+                <div class="content-card-wrapper">
+                    <div class="content-card glassy">
+                        <h3>Tu camino espiritual</h3>
+                        <p>Descubre herramientas prácticas para fortalecer tu relación con Dios a través de lecturas diarias, oraciones tradicionales, y guías de reflexión espiritual adaptadas a tu vida cotidiana.</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Lecturas Page -->
+            <main class="page-content" id="page-lecturas" data-color="var(--bg-lecturas)">
+                <div class="sticky-page-header lecturas-sticky-header" id="lecturasStickyHeader">
+                    <div class="lecturas-header-content">
+                        <div class="lecturas-title-section">
+                            <h2 class="lecturas-title">Lecturas del Día</h2>
+                            <p class="lecturas-subtitle">Viernes, 29 de Agosto de 2025</p>
+                        </div>
+                    </div>
+                    <div class="lecturas-categories-section">
+                        <div class="category-filters">
+                            <button class="search-toggle-btn" id="lecturasSearchToggleBtn" title="Buscar lecturas">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            <button class="category-pill active" data-reading-type="all">Todas</button>
+                            <button class="category-pill" data-reading-type="primera">Primera Lectura</button>
+                            <button class="category-pill" data-reading-type="salmo">Salmo</button>
+                            <button class="category-pill" data-reading-type="evangelio">Evangelio</button>
+                            <button class="category-pill" data-reading-type="reflexion">Reflexión</button>
+                        </div>
+                    </div>
+                    <div class="lecturas-search-section" id="lecturasSearchSection">
+                        <div class="search-bar glassy">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="lecturas-search-input" placeholder="Buscar en las lecturas...">
+                            <button class="search-close-btn" id="lecturasSearchCloseBtn" title="Cerrar búsqueda">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card-wrapper" id="lecturas-list">
+                    <!-- Lecturas content will be dynamically loaded -->
+                    <div class="content-card glassy" data-reading-type="primera">
+                        <h3>Primera Lectura</h3>
+                        <p>Contenido de la primera lectura del día...</p>
+                    </div>
+                    <div class="content-card glassy" data-reading-type="salmo">
+                        <h3>Salmo Responsorial</h3>
+                        <p>Contenido del salmo del día...</p>
+                    </div>
+                    <div class="content-card glassy" data-reading-type="evangelio">
+                        <h3>Evangelio</h3>
+                        <p>Contenido del evangelio del día...</p>
+                    </div>
+                    <div class="content-card glassy" data-reading-type="reflexion">
+                        <h3>Reflexión</h3>
+                        <p>Contenido de reflexión del día...</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Oraciones Page -->
+            <main class="page-content" id="page-oraciones" data-color="var(--bg-oraciones)">
+                <div class="sticky-page-header prayers-sticky-header" id="prayersStickyHeader">
+                    <div class="prayers-header-content">
+                        <div class="prayers-title-section">
+                            <h2 class="prayers-title">Oraciones</h2>
+                            <p class="prayers-subtitle">Oraciones tradicionales y contemporáneas</p>
+                        </div>
+                    </div>
+                    <div class="prayers-categories-section">
+                        <div class="category-filters">
+                            <button class="search-toggle-btn" id="searchToggleBtn" title="Buscar oraciones">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            <button class="category-pill active" data-prayer-type="all">Todas</button>
+                            <button class="category-pill" data-prayer-type="traditional">Tradicionales</button>
+                            <button class="category-pill" data-prayer-type="contemporary">Contemporáneas</button>
+                            <button class="category-pill" data-prayer-type="saints">Santos</button>
+                        </div>
+                    </div>
+                    <div class="prayers-search-section" id="prayersSearchSection">
+                        <div class="search-bar glassy">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="prayer-search-input" placeholder="Buscar oraciones...">
+                            <button class="search-close-btn" id="searchCloseBtn" title="Cerrar búsqueda">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card-wrapper" id="prayers-list">
+                    <!-- Oraciones content will be dynamically loaded -->
+                    <div class="list-card glassy" data-category="traditional">
+                        <div class="card-content">
+                            <h3>Padre Nuestro</h3>
+                            <p>La oración que Jesús nos enseñó.</p>
+                            <div class="full-text">
+                                <p>Padre nuestro que estás en el cielo,<br>
+                                santificado sea tu nombre.<br>
+                                Venga a nosotros tu reino.<br>
+                                Hágase tu voluntad en la tierra como en el cielo.<br>
+                                Danos hoy nuestro pan de cada día.<br>
+                                Perdona nuestras ofensas,<br>
+                                como también nosotros perdonamos a los que nos ofenden.<br>
+                                No nos dejes caer en la tentación,<br>
+                                y líbranos del mal. Amén.</p>
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="list-card glassy" data-category="traditional">
+                        <div class="card-content">
+                            <h3>Ave María</h3>
+                            <p>Oración a la Santísima Virgen María.</p>
+                            <div class="full-text">
+                                <p>Dios te salve, María,<br>
+                                llena eres de gracia,<br>
+                                el Señor es contigo.<br>
+                                Bendita tú eres entre todas las mujeres,<br>
+                                y bendito es el fruto de tu vientre, Jesús.<br>
+                                Santa María, Madre de Dios,<br>
+                                ruega por nosotros pecadores,<br>
+                                ahora y en la hora de nuestra muerte. Amén.</p>
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="list-card glassy" data-category="saints">
+                        <div class="card-content">
+                            <h3>Oración a San José</h3>
+                            <p>Patrono de la Iglesia Universal.</p>
+                            <div class="full-text">
+                                <p>Glorioso Patriarca San José,<br>
+                                cuya poderosa intercesión hemos experimentado,<br>
+                                obtén para nosotros de tu Divino Hijo,<br>
+                                todas las gracias y bendiciones espirituales y temporales<br>
+                                que necesitamos. Amén.</p>
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="list-card glassy" data-category="contemporary">
+                        <div class="card-content">
+                            <h3>Oración por la Paz</h3>
+                            <p>Oración por la paz en el mundo.</p>
+                            <div class="full-text">
+                                <p>Señor, concede la paz a nuestro tiempo,<br>
+                                tú que eres el único capaz de dársla.<br>
+                                Concede a todos los pueblos<br>
+                                la tranquilidad de la justicia,<br>
+                                la alegría de la verdad. Amén.</p>
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Examen Page -->
+            <main class="page-content" id="page-examen" data-color="var(--bg-examen)">
+                <div class="content-card-wrapper">
+                    <div id="examen-main-view" class="examen-view active">
+                        <div class="page-header"><h2>Examen de Conciencia</h2><p>Revisa un examen anterior o comienza una nueva reflexión.</p></div>
+                        <h2 class="section-header">Exámenes Guardados</h2>
+                        <div id="saved-exams-list"></div>
+                        <button id="start-new-exam-btn" class="action-button">Iniciar Nuevo Examen</button>
+                    </div>
+                    <div id="examen-new-selection-view" class="examen-view">
+                        <div class="page-header"><h2>Iniciar Nuevo Examen</h2><p>Selecciona una guía para tu reflexión.</p></div>
+                        <div id="examen-category-list"></div>
+                        <button id="back-to-main-examen-btn" class="action-button" style="background: none; color: var(--color-secondary);">‹ Volver</button>
+                    </div>
+                    <div id="examen-interactive-view" class="examen-view">
+                        <div id="examen-active-title" class="page-header"></div>
+                        <div id="examen-interactive-content"></div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Noticias Page -->
+            <main class="page-content" id="page-noticias" data-color="var(--bg-noticias)">
+                <div class="sticky-page-header noticias-sticky-header" id="noticiasStickyHeader">
+                    <div class="noticias-header-content">
+                        <div class="noticias-title-section">
+                            <h2 class="noticias-title">Noticias</h2>
+                            <p class="noticias-subtitle">Las últimas noticias del Vaticano y del mundo católico.</p>
+                        </div>
+                    </div>
+                    <div class="noticias-categories-section">
+                        <div class="category-filters">
+                            <button class="search-toggle-btn" id="noticiasSearchToggleBtn" title="Buscar noticias">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            <button class="category-pill active" data-source="all">Todas las Fuentes</button>
+                            <button class="category-pill" data-source="vatican">Vatican News</button>
+                            <button class="category-pill" data-source="aci">ACI Prensa</button>
+                        </div>
+                    </div>
+                    <div class="noticias-search-section" id="noticiasSearchSection">
+                        <div class="search-bar glassy">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="noticias-search-input" placeholder="Buscar en noticias...">
+                            <button class="search-close-btn" id="noticiasSearchCloseBtn" title="Cerrar búsqueda">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card-wrapper" id="news-list">
+                    <div class="list-card glassy" data-source="vatican"><img src="https://picsum.photos/80/80?random=1" alt="Papa" class="news-card-image"><div class="card-content"><h3>Papa Francisco anuncia nuevo consistorio</h3><p>VATICAN NEWS</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="aci"><img src="https://picsum.photos/80/80?random=2" alt="Familia" class="news-card-image"><div class="card-content"><h3>Importancia de la familia en la sociedad</h3><p>ACI PRENSA</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="vatican"><img src="https://picsum.photos/80/80?random=3" alt="IA" class="news-card-image"><div class="card-content"><h3>El Vaticano publica directrices sobre IA</h3><p>VATICAN NEWS</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="aci"><img src="https://picsum.photos/80/80?random=4" alt="Liturgia" class="news-card-image"><div class="card-content"><h3>Nuevas orientaciones sobre liturgia dominical</h3><p>ACI PRENSA</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="vatican"><img src="https://picsum.photos/80/80?random=5" alt="Papa Francisco" class="news-card-image"><div class="card-content"><h3>Papa Francisco visita comunidad marginada</h3><p>VATICAN NEWS</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                </div>
+            </main>
+
+            <!-- Favoritos Page -->
+            <main class="page-content" id="page-favoritos" data-color="var(--bg-favoritos)">
+                <div class="sticky-page-header favoritos-sticky-header" id="favoritosStickyHeader">
+                    <div class="favoritos-header-content">
+                        <div class="favoritos-title-section">
+                            <h2 class="favoritos-title">Mis Favoritos</h2>
+                            <p class="favoritos-subtitle">Tus elementos espirituales favoritos guardados.</p>
+                        </div>
+                    </div>
+                    <div class="favoritos-categories-section">
+                        <div class="category-filters">
+                            <button class="search-toggle-btn" id="favoritosSearchToggleBtn" title="Buscar favoritos">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            <button class="category-pill active" data-favorite-type="all">Todos</button>
+                            <button class="category-pill" data-favorite-type="oraciones">Oraciones</button>
+                            <button class="category-pill" data-favorite-type="lecturas">Lecturas</button>
+                            <button class="category-pill" data-favorite-type="examenes">Exámenes</button>
+                            <button class="category-pill" data-favorite-type="noticias">Noticias</button>
+                        </div>
+                    </div>
+                    <div class="favoritos-search-section" id="favoritosSearchSection">
+                        <div class="search-bar glassy">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="favoritos-search-input" placeholder="Buscar en favoritos...">
+                            <button class="search-close-btn" id="favoritosSearchCloseBtn" title="Cerrar búsqueda">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card-wrapper">
+                    <div class="favoritos-section" id="favoritos-oraciones-section">
+                        <h3>Oraciones Favoritas</h3>
+                        <div id="favoritos-oraciones-list">
+                            <div class="content-card glassy">
+                                <p style="text-align: center; color: var(--color-secondary); padding: var(--spacing-md);">
+                                    <i class="fa-solid fa-heart" style="font-size: 2rem; opacity: 0.3; margin-bottom: var(--spacing-sm); display: block;"></i>
+                                    No tienes oraciones favoritas guardadas aún.<br>
+                                    <small>Agrega oraciones a tus favoritos desde la sección de Oraciones</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="favoritos-section" id="favoritos-lecturas-section">
+                        <h3>Lecturas Favoritas</h3>
+                        <div id="favoritos-lecturas-list">
+                            <div class="content-card glassy">
+                                <p style="text-align: center; color: var(--color-secondary); padding: var(--spacing-md);">
+                                    <i class="fa-solid fa-book-open" style="font-size: 2rem; opacity: 0.3; margin-bottom: var(--spacing-sm); display: block;"></i>
+                                    No tienes lecturas favoritas guardadas aún.<br>
+                                    <small>Agrega lecturas a tus favoritos desde la sección de Lecturas</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="favoritos-section" id="favoritos-examenes-section">
+                        <h3>Guías de Examen Favoritas</h3>
+                        <div id="favoritos-examenes-list">
+                            <div class="content-card glassy">
+                                <p style="text-align: center; color: var(--color-secondary); padding: var(--spacing-md);">
+                                    <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; opacity: 0.3; margin-bottom: var(--spacing-sm); display: block;"></i>
+                                    No tienes exámenes favoritos guardados aún.<br>
+                                    <small>Agrega guías de examen a tus favoritos desde la sección de Examen</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="favoritos-section" id="favoritos-noticias-section">
+                        <h3>Noticias Favoritas</h3>
+                        <div id="favoritos-noticias-list">
+                            <div class="content-card glassy">
+                                <p style="text-align: center; color: var(--color-secondary); padding: var(--spacing-md);">
+                                    <i class="fa-solid fa-newspaper" style="font-size: 2rem; opacity: 0.3; margin-bottom: var(--spacing-sm); display: block;"></i>
+                                    No tienes noticias favoritas guardadas aún.<br>
+                                    <small>Agrega noticias a tus favoritos desde la sección de Noticias</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Menu Page -->
+            <main class="page-content" id="page-menu" data-color="var(--bg-menu)">
+                <div class="page-header"><h2>Menú</h2></div>
+                <div class="content-card-wrapper">
+                    <!-- User Authentication Section -->
+                    <div class="glassy user-auth-section" style="border-radius: 20px; padding: var(--spacing-lg); margin-bottom: 1rem; text-align: center;">
+                        <div id="guestUserSection" style="display: block;">
+                            <i class="fa-solid fa-user-circle" style="font-size: 3rem; color: var(--color-primary); margin-bottom: var(--spacing-md);"></i>
+                            <h3 style="color: var(--color-primary); margin: 0 0 var(--spacing-sm) 0;">Bienvenido</h3>
+                            <p style="color: var(--color-secondary); margin: 0 0 var(--spacing-lg) 0; font-size: var(--font-size-sm);">Inicia sesión para acceder a todas las funciones</p>
+                            <button onclick="window.Auth.showLoginModal()" class="auth-action-btn" style="
+                                width: 100%;
+                                padding: var(--spacing-md);
+                                border: 2px solid var(--color-primary);
+                                background: var(--color-primary);
+                                color: white;
+                                border-radius: 12px;
+                                cursor: pointer;
+                                font-weight: 600;
+                                font-size: var(--font-size-base);
+                                transition: all 0.3s ease;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: var(--spacing-xs);
+                            ">
+                                <i class="fa-solid fa-sign-in-alt"></i>
+                                Iniciar Sesión
+                            </button>
+                        </div>
+
+                        <div id="loggedUserSection" style="display: none;">
+                            <div style="position: relative; display: inline-block; margin-bottom: var(--spacing-md);">
+                                <div style="
+                                    width: 60px;
+                                    height: 60px;
+                                    border-radius: 50%;
+                                    background: var(--color-primary);
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    margin: 0 auto var(--spacing-sm) auto;
+                                    font-size: 24px;
+                                    font-weight: 600;
+                                    color: white;
+                                " id="userAvatar">U</div>
+                                <div style="
+                                    position: absolute;
+                                    bottom: 2px;
+                                    right: 2px;
+                                    width: 12px;
+                                    height: 12px;
+                                    border-radius: 50%;
+                                    background: #10b981;
+                                    border: 2px solid white;
+                                    box-shadow: 0 0 0 2px var(--glass-bg);
+                                "></div>
+                            </div>
+                            <h3 style="color: var(--color-primary); margin: 0 0 var(--spacing-xs) 0;" id="userName">Usuario</h3>
+                            <p style="color: var(--color-secondary); margin: 0 0 var(--spacing-lg) 0; font-size: var(--font-size-sm);" id="userEmail">usuario@email.com</p>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <button onclick="window.Auth.showLogoutConfirmation()" class="auth-action-btn logout-btn" style="
+                                    flex: 1;
+                                    padding: var(--spacing-sm);
+                                    border: 2px solid #dc2626;
+                                    background: rgba(239, 68, 68, 0.1);
+                                    color: #dc2626;
+                                    border-radius: 8px;
+                                    cursor: pointer;
+                                    font-weight: 600;
+                                    font-size: var(--font-size-sm);
+                                    transition: all 0.2s ease;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    gap: var(--spacing-xs);
+                                ">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                    Salir
+                                </button>
+                                <button onclick="window.Auth.showPreferences()" class="auth-action-btn" style="
+                                    flex: 1;
+                                    padding: var(--spacing-sm);
+                                    border: 2px solid var(--color-secondary);
+                                    background: transparent;
+                                    color: var(--color-primary);
+                                    border-radius: 8px;
+                                    cursor: pointer;
+                                    font-weight: 600;
+                                    font-size: var(--font-size-sm);
+                                    transition: all 0.2s ease;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    gap: var(--spacing-xs);
+                                ">
+                                    <i class="fa-solid fa-gear"></i>
+                                    Ajustes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resources Section -->
+                    <div class="glassy" style="border-radius: 20px; overflow: hidden; margin-bottom: 1rem;">
+                        <div style="padding: var(--spacing-md); border-bottom: 1px solid var(--glass-border);">
+                            <h4 style="margin: 0; color: var(--color-primary); font-weight: 600; display: flex; align-items: center;">
+                                <i class="fa-solid fa-book-open" style="margin-right: var(--spacing-sm);"></i>
+                                Recursos Espirituales
+                            </h4>
+                        </div>
+                        <a href="#" class="menu-item"><i class="fa-solid fa-book-bible"></i><span>Biblia Católica</span></a>
+                        <a href="#" class="menu-item"><i class="fa-solid fa-book-open"></i><span>Catecismo</span></a>
+                        <a href="#" class="menu-item"><i class="fa-solid fa-church"></i><span>Santos</span></a>
+                        <a href="#" class="menu-item"><i class="fa-solid fa-pray"></i><span>Oraciones Diarias</span></a>
+                    </div>
+
+                    <!-- App Section -->
+                    <div class="glassy" style="border-radius: 20px; overflow: hidden; margin-bottom: 1rem;">
+                        <div style="padding: var(--spacing-md); border-bottom: 1px solid var(--glass-border);">
+                            <h4 style="margin: 0; color: var(--color-primary); font-weight: 600; display: flex; align-items: center;">
+                                <i class="fa-solid fa-cog" style="margin-right: var(--spacing-sm);"></i>
+                                Aplicación
+                            </h4>
+                        </div>
+                        <a href="#" class="menu-item" onclick="event.preventDefault(); window.Auth.showAboutModal();"><i class="fa-solid fa-circle-info"></i><span>Acerca de Apostol</span></a>
+                        <a href="#" class="menu-item" onclick="event.preventDefault(); window.Auth.showFAQ();"><i class="fa-solid fa-question-circle"></i><span>Ayuda</span></a>
+                        <a href="#" class="menu-item" onclick="event.preventDefault(); window.Auth.showContact();"><i class="fa-solid fa-envelope"></i><span>Contacto</span></a>
+                    </div>
+
+                    <!-- Botón de Donación Mejorado -->
+                    <div class="glassy donation-section" style="border-radius: 20px; margin-bottom: 1rem; padding: var(--spacing-lg); text-align: center; position: relative; overflow: hidden;">
+                        <!-- Elementos decorativos de fondo -->
+                        <div style="position: absolute; top: -50%; right: -20%; width: 100px; height: 100px; background: radial-gradient(circle, rgba(233, 30, 99, 0.1) 0%, transparent 70%); border-radius: 50%;"></div>
+                        <div style="position: absolute; bottom: -30%; left: -15%; width: 80px; height: 80px; background: radial-gradient(circle, rgba(102, 126, 234, 0.08) 0%, transparent 70%); border-radius: 50%;"></div>
+
+                        <div style="position: relative; z-index: 1;">
+                            <!-- Icono animado -->
+                            <div style="position: relative; display: inline-block; margin-bottom: var(--spacing-md);">
+                                <i class="fa-solid fa-heart donation-heart" style="font-size: 3rem; color: #e91e63; animation: heartbeat 2s ease-in-out infinite; filter: drop-shadow(0 2px 8px rgba(233, 30, 99, 0.3));"></i>
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: radial-gradient(circle, rgba(233, 30, 99, 0.4) 0%, transparent 70%); border-radius: 50%; animation: pulse 2s ease-in-out infinite;"></div>
+                            </div>
+
+                            <h4 style="color: var(--color-primary); margin: 0 0 var(--spacing-sm) 0; font-size: var(--font-size-lg); font-weight: 700;">Apoya Nuestra Misión</h4>
+
+                            <p style="color: var(--color-secondary); font-size: var(--font-size-sm); margin: 0 0 var(--spacing-md) 0; line-height: 1.5;">
+                                Tu generosidad nos ayuda a mantener Apostol gratuito y accesible para miles de católicos alrededor del mundo. Cada donación es una inversión en la evangelización digital.
+                            </p>
+
+                            <!-- Información adicional -->
+                            <div style="background: rgba(233, 30, 99, 0.05); border: 1px solid rgba(233, 30, 99, 0.1); border-radius: 12px; padding: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: var(--spacing-xs); margin-bottom: var(--spacing-xs);">
+                                    <i class="fa-solid fa-users" style="color: #e91e63; font-size: 1.2rem;"></i>
+                                    <small style="color: var(--color-primary); font-weight: 600;">+15,000 usuarios activos</small>
+                                </div>
+                                <small style="color: var(--color-secondary); font-size: var(--font-size-xs);">
+                                    100% de las donaciones van directamente al desarrollo y mantenimiento
+                                </small>
+                            </div>
+
+                            <!-- Botones de donación -->
+                            <div style="display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                                <button class="donation-option-btn" data-amount="5" style="flex: 1; padding: var(--spacing-sm) var(--spacing-xs); border: 2px solid rgba(233, 30, 99, 0.2); border-radius: 8px; background: transparent; color: #e91e63; font-weight: 600; font-size: var(--font-size-sm); cursor: pointer; transition: all 0.2s ease;">
+                                    $5
+                                </button>
+                                <button class="donation-option-btn" data-amount="10" style="flex: 1; padding: var(--spacing-sm) var(--spacing-xs); border: 2px solid rgba(102, 126, 234, 0.2); border-radius: 8px; background: transparent; color: #667eea; font-weight: 600; font-size: var(--font-size-sm); cursor: pointer; transition: all 0.2s ease;">
+                                    $10
+                                </button>
+                                <button class="donation-option-btn" data-amount="25" style="flex: 1; padding: var(--spacing-sm) var(--spacing-xs); border: 2px solid rgba(76, 175, 80, 0.2); border-radius: 8px; background: transparent; color: #4CAF50; font-weight: 600; font-size: var(--font-size-sm); cursor: pointer; transition: all 0.2s ease;">
+                                    $25
+                                </button>
+                            </div>
+
+                            <button id="donationBtn" class="donation-button" style="width: 100%; padding: var(--spacing-md); border: none; border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: 700; font-size: var(--font-size-base); cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); position: relative; overflow: hidden;">
+                                <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s;"></div>
+                                <i class="fa-solid fa-hand-holding-heart" style="margin-right: var(--spacing-xs);"></i>
+                                <span>Donar Ahora</span>
+                            </button>
+
+                            <!-- Enlaces adicionales -->
+                            <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid rgba(0,0,0,0.05);">
+                                <div style="display: flex; gap: var(--spacing-sm); justify-content: center;">
+                                    <a href="#" onclick="event.preventDefault(); window.Donation.showBenefitsModal(); return false;" style="color: var(--color-secondary); font-size: var(--font-size-xs); text-decoration: none; padding: var(--spacing-xs); border-radius: 6px; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='transparent'">
+                                        <i class="fa-solid fa-gift" style="margin-right: var(--spacing-xs);"></i>
+                                        Ver beneficios
+                                    </a>
+                                    <a href="#" onclick="event.preventDefault(); window.Donation.showFAQModal(); return false;" style="color: var(--color-secondary); font-size: var(--font-size-xs); text-decoration: none; padding: var(--spacing-xs); border-radius: 6px; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='transparent'">
+                                        <i class="fa-solid fa-question-circle" style="margin-right: var(--spacing-xs);"></i>
+                                        FAQ
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-modal-content glassy" style="
+            padding: var(--spacing-xl);
+            max-width: 420px;
+            width: 95%;
+        ">
+            <button id="closeLoginModal" class="auth-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+                <i class="fa-solid fa-user-circle" style="font-size: 3rem; color: var(--color-primary); margin-bottom: var(--spacing-md);"></i>
+                <h2 style="color: var(--color-primary); margin: 0 0 var(--spacing-sm) 0; font-weight: 700;">Iniciar Sesión</h2>
+                <p style="color: var(--color-secondary); margin: 0;">Ingresa con tu email para continuar</p>
+                <small style="color: var(--color-secondary); font-size: var(--font-size-xs); display: block; margin-top: var(--spacing-sm); padding: var(--spacing-xs); background: rgba(34, 197, 94, 0.1); border-radius: 6px;">
+                    💡 <strong>Usuario demo:</strong> admin@admin.com / admin
+                </small>
+            </div>
+
+            <form id="loginForm" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-envelope" style="margin-right: var(--spacing-xs);"></i>
+                        Correo Electrónico
+                    </label>
+                    <input type="email" id="loginEmail" placeholder="tu@email.com" required>
+                </div>
+
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-lock" style="margin-right: var(--spacing-xs);"></i>
+                        Contraseña
+                    </label>
+                    <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-sm);">
+                    <button type="button" id="forgotPasswordBtn" style="
+                        background: none;
+                        border: none;
+                        color: var(--color-accent);
+                        cursor: pointer;
+                        font-size: var(--font-size-sm);
+                        font-weight: 600;
+                        text-decoration: underline;
+                        padding: var(--spacing-xs);
+                        transition: color 0.2s ease;
+                    ">
+                        ¿Olvidaste tu contraseña?
+                    </button>
+                </div>
+
+                <button type="submit" id="loginBtn" style="background: var(--color-primary); color: white;">
+                    <i class="fa-solid fa-sign-in-alt" style="margin-right: var(--spacing-xs);"></i>
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 1px solid var(--glass-border);">
+                <p style="color: var(--color-secondary); margin: 0 0 var(--spacing-md) 0;">
+                    ¿No tienes cuenta?
+                </p>
+                <button id="switchToRegister" style="
+                    background: none;
+                    border: 2px solid var(--color-accent);
+                    color: var(--color-accent);
+                    padding: var(--spacing-sm) var(--spacing-md);
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    transition: all 0.2s ease;
+                ">
+                    Crear Cuenta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="auth-modal">
+        <div class="auth-modal-content glassy" style="
+            padding: var(--spacing-xl);
+            max-width: 420px;
+            width: 95%;
+        ">
+            <button id="closeRegisterModal" class="auth-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+                <i class="fa-solid fa-user-plus" style="font-size: 3rem; color: var(--color-accent); margin-bottom: var(--spacing-md);"></i>
+                <h2 style="color: var(--color-primary); margin: 0 0 var(--spacing-sm) 0; font-weight: 700;">Crear Cuenta</h2>
+                <p style="color: var(--color-secondary); margin: 0;">Únete a nuestra comunidad espiritual</p>
+            </div>
+
+            <form id="registerForm" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-user" style="margin-right: var(--spacing-xs);"></i>
+                        Nombre
+                    </label>
+                    <input type="text" id="registerFirstName" placeholder="Tu nombre" required>
+                </div>
+
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-user" style="margin-right: var(--spacing-xs);"></i>
+                        Apellido
+                    </label>
+                    <input type="text" id="registerLastName" placeholder="Tu apellido" required>
+                </div>
+
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-envelope" style="margin-right: var(--spacing-xs);"></i>
+                        Correo Electrónico
+                    </label>
+                    <input type="email" id="registerEmail" placeholder="tu@email.com" required>
+                </div>
+
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-lock" style="margin-right: var(--spacing-xs);"></i>
+                        Contraseña
+                    </label>
+                    <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required oninput="checkPasswordStrength(this.value)">
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                    </div>
+                    <small style="color: var(--color-secondary); font-size: var(--font-size-xs);">
+                        Usa al menos 8 caracteres con letras, números y símbolos
+                    </small>
+                </div>
+
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-lock" style="margin-right: var(--spacing-xs);"></i>
+                        Confirmar Contraseña
+                    </label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Repite tu contraseña" required>
+                </div>
+
+                <button type="submit" id="registerBtn" style="background: var(--color-accent); color: white;">
+                    <i class="fa-solid fa-user-plus" style="margin-right: var(--spacing-xs);"></i>
+                    Crear Cuenta
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 1px solid var(--glass-border);">
+                <p style="color: var(--color-secondary); margin: 0 0 var(--spacing-md) 0;">
+                    ¿Ya tienes cuenta?
+                </p>
+                <button id="switchToLogin" style="
+                    background: none;
+                    border: 2px solid var(--color-primary);
+                    color: var(--color-primary);
+                    padding: var(--spacing-sm) var(--spacing-md);
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    transition: all 0.2s ease;
+                ">
+                    Iniciar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutConfirmModal" class="auth-modal">
+        <div class="auth-modal-content glassy" style="
+            padding: var(--spacing-xl);
+            max-width: 380px;
+            width: 95%;
+            position: relative;
+        ">
+            <!-- Close button with enhanced styling -->
+            <button id="closeLogoutConfirmModal" class="auth-close-btn" style="
+                position: absolute;
+                top: var(--spacing-md);
+                right: var(--spacing-md);
+                background: rgba(0, 0, 0, 0.05);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                z-index: 1001;
+            ">
+                <i class="fa-solid fa-xmark" style="font-size: 14px; color: var(--color-secondary);"></i>
+            </button>
+
+            <!-- Main content -->
+            <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+                <!-- Animated warning icon -->
+                <div style="
+                    width: 80px;
+                    height: 80px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.2));
+                    border: 2px solid rgba(239, 68, 68, 0.3);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0 auto var(--spacing-lg) auto;
+                    position: relative;
+                    overflow: hidden;
+                    animation: pulseWarning 2s ease-in-out infinite;
+                ">
+                    <div style="
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 50%;
+                        background: rgba(239, 68, 68, 0.1);
+                        animation: ripple 2s ease-in-out infinite;
+                    "></div>
+                    <i class="fa-solid fa-arrow-right-from-bracket" style="
+                        font-size: 2rem;
+                        color: #dc2626;
+                        position: relative;
+                        z-index: 1;
+                        filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.3));
+                    "></i>
+                </div>
+
+                <h2 style="
+                    color: var(--color-primary);
+                    margin: 0 0 var(--spacing-sm) 0;
+                    font-weight: 700;
+                    font-size: 1.5rem;
+                ">
+                    ¿Cerrar Sesión?
+                </h2>
+
+                <p style="
+                    color: var(--color-secondary);
+                    margin: 0;
+                    line-height: 1.6;
+                    font-size: var(--font-size-base);
+                ">
+                    ¿Estás seguro de que quieres cerrar tu sesión actual?
+                </p>
+
+                <div style="
+                    margin-top: var(--spacing-lg);
+                    padding: var(--spacing-md);
+                    background: rgba(0, 0, 0, 0.02);
+                    border-radius: 8px;
+                    border-left: 3px solid #dc2626;
+                ">
+                    <small style="
+                        color: var(--color-secondary);
+                        opacity: 0.8;
+                        font-size: var(--font-size-sm);
+                        display: block;
+                        line-height: 1.4;
+                    ">
+                        <i class="fa-solid fa-info-circle" style="margin-right: var(--spacing-xs); color: #dc2626;"></i>
+                        Perderás acceso a tu perfil y configuraciones personalizadas.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                <button id="confirmLogoutBtn" style="
+                    width: 100%;
+                    padding: var(--spacing-md);
+                    border: 2px solid #dc2626;
+                    background: rgba(239, 68, 68, 0.1);
+                    color: #dc2626;
+                    border-radius: 12px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    font-size: var(--font-size-base);
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--spacing-sm);
+                    position: relative;
+                    overflow: hidden;
+                ">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Sí, cerrar sesión
+                </button>
+
+                <button id="cancelLogoutBtn" style="
+                    width: 100%;
+                    padding: var(--spacing-md);
+                    border: 2px solid var(--color-secondary);
+                    background: rgba(255, 255, 255, 0.9);
+                    color: var(--color-primary);
+                    border-radius: 12px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    font-size: var(--font-size-base);
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--spacing-sm);
+                ">
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancelar
+                </button>
+            </div>
+
+            <!-- Keyboard shortcut hint -->
+            <div style="
+                text-align: center;
+                margin-top: var(--spacing-lg);
+                padding: var(--spacing-sm);
+                background: rgba(0, 0, 0, 0.02);
+                border-radius: 6px;
+            ">
+                <small style="color: var(--color-secondary); opacity: 0.6; font-size: var(--font-size-xs);">
+                    <i class="fa-solid fa-keyboard" style="margin-right: var(--spacing-xs);"></i>
+                    Presiona <kbd style="background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 3px; font-family: monospace;">ESC</kbd> para cancelar
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="auth-modal">
+        <div class="auth-modal-content glassy" style="
+            padding: var(--spacing-xl);
+            max-width: 420px;
+            width: 95%;
+        ">
+            <button id="closeForgotPasswordModal" class="auth-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+                <i class="fa-solid fa-envelope" style="font-size: 3rem; color: var(--color-accent); margin-bottom: var(--spacing-md);"></i>
+                <h2 style="color: var(--color-primary); margin: 0 0 var(--spacing-sm) 0; font-weight: 700;">Recuperar Contraseña</h2>
+                <p style="color: var(--color-secondary); margin: 0;">Te enviaremos un enlace para restablecer tu contraseña</p>
+            </div>
+
+            <form id="forgotPasswordForm" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                <div>
+                    <label style="display: block; margin-bottom: var(--spacing-sm); color: var(--color-primary); font-weight: 600;">
+                        <i class="fa-solid fa-envelope" style="margin-right: var(--spacing-xs);"></i>
+                        Correo Electrónico
+                    </label>
+                    <input type="email" id="forgotPasswordEmail" placeholder="tu@email.com" required>
+                </div>
+
+                <button type="submit" id="forgotPasswordSubmitBtn" style="background: var(--color-accent); color: white;">
+                    <i class="fa-solid fa-paper-plane" style="margin-right: var(--spacing-xs);"></i>
+                    Enviar Enlace
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 1px solid var(--glass-border);">
+                <button id="backToLoginFromForgot" style="
+                    background: none;
+                    border: 2px solid var(--color-primary);
+                    color: var(--color-primary);
+                    padding: var(--spacing-sm) var(--spacing-md);
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    transition: all 0.2s ease;
+                ">
+                    <i class="fa-solid fa-arrow-left" style="margin-right: var(--spacing-xs);"></i>
+                    Volver al Inicio de Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modular JavaScript Files -->
+    <script src="js/navigation.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/donation.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+
+    <!-- PageController - Base functionality for pages -->
+    <script src="js/PageController.js"></script>
+
+    <!-- Page-specific modules -->
+    <script src="js/favorites.js"></script>
+    <script src="js/lecturas.js"></script>
+    <script src="js/prayers.js"></script>
+    <script src="js/examen.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

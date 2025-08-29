@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostol - Spiritual Companion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ===========================================
+           THEME SYSTEM & CSS VARIABLES
+           =========================================== */
+        :root {
+            /* Colors */
+            --color-primary: #1c2a4e;
+            --color-secondary: #657391;
+            --color-accent: #22c55e;
+            --color-danger: #ef4444;
+            --color-favorite: #ff385c;
+            --color-background: #ffffff;
+
+            /* Glass Effect */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: rgba(0, 0, 0, 0.05);
+
+            /* Effects */
+            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --favorite-glow: rgba(255, 56, 92, 0.7);
+
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-size-xs: 0.65rem;
+            --font-size-sm: 0.9rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.2rem;
+            --font-size-xl: 1.5rem;
+            --font-size-2xl: 2.5rem;
+
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+
+            /* Border Radius */
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 30px;
+
+            /* Layout */
+            --sidebar-width: 240px;
+            --container-max-width: 900px;
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease-out;
+
+            /* Page Background Colors */
+            --bg-inicio: #eaf2ff;
+            --bg-lecturas: #fdf8e9;
+            --bg-oraciones: #e7f8f2;
+            --bg-noticias: #f0f4f8;
+            --bg-examen: #fdeef4;
+            --bg-favoritos: #f9f2ff;
+            --bg-acerca: #f0f9ff;
+            --bg-menu: #feefea;
+        }
+
+        /* ===========================================
+           BASE STYLES & RESET
+           =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { height: 100%; }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-primary);
+            background: var(--bg-inicio);
+            transition: background 0.8s ease-in-out;
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+           LAYOUT SYSTEM
+           =========================================== */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .main-content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glassy {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===========================================
+           PAGE SYSTEM
+           =========================================== */
+        .page-content {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            overflow-y: auto;
+            padding: var(--spacing-lg);
+            padding-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        .page-content.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .page-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .page-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .page-content::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        /* ===========================================
+           SHARED COMPONENTS
+           =========================================== */
+        .page-header {
+            width: 100%;
+            max-width: var(--container-max-width);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding-top: var(--spacing-md);
+        }
+
+        .page-header h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .page-header p {
+            color: var(--color-secondary);
+        }
+
+        .content-card-wrapper {
+            width: 100%;
+            max-width: var(--container-max-width);
+        }
+
+        .content-card {
+            width: 100%;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+            text-align: left;
+        }
+
+        h3 {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary);
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--color-secondary);
+        }
+
+        /* ===========================================
+           NAVIGATION SYSTEM
+           =========================================== */
+        .main-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: var(--spacing-sm) 0;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            flex-grow: 1;
+            padding: var(--spacing-sm) 0;
+            transition: color var(--transition-fast), transform var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .nav-item .nav-text {
+            display: block;
+        }
+
+        .nav-item.active {
+            color: var(--color-primary);
+        }
+
+        .nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        /* ===========================================
+           RESPONSIVE DESIGN
+           =========================================== */
+        @media (min-width: 768px) {
+            .app-container {
+                flex-direction: row;
+            }
+
+            .main-nav {
+                position: relative;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                width: var(--sidebar-width);
+                height: 100vh;
+                padding: var(--spacing-lg);
+                border-radius: 0;
+                border-right: 1px solid var(--glass-border);
+            }
+
+            .nav-item {
+                flex-direction: row;
+                justify-content: flex-start;
+                width: 100%;
+                padding: var(--spacing-md);
+                font-size: var(--font-size-base);
+                border-radius: var(--radius-md);
+                margin-bottom: var(--spacing-sm);
+            }
+
+            .nav-item i {
+                font-size: 1.2rem;
+                margin-right: var(--spacing-md);
+                margin-bottom: 0;
+            }
+
+            .nav-item:hover {
+                background: rgba(0,0,0,0.05);
+            }
+
+            .nav-item.active {
+                background: var(--color-background);
+                color: #0952f6;
+            }
+
+            .page-content {
+                padding: var(--spacing-xl) 4rem;
+                padding-bottom: var(--spacing-xl);
+            }
+
+            /* Hide save message on desktop */
+            .save-message {
+                display: none !important;
+            }
+        }
+
+        /* ===========================================
+           CARD COMPONENTS
+           =========================================== */
+        .list-card {
+            width: 100%;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            transition: background var(--transition-fast);
+            display: flex;
+            align-items: center;
+        }
+
+        .list-card .card-content {
+            padding-right: 2.5rem;
+            -webkit-tap-highlight-color: transparent;
+            flex-grow: 1;
+        }
+
+        #page-oraciones .list-card .card-content {
+            cursor: pointer;
+        }
+
+        .list-card:hover {
+            background: rgba(255,255,255,0.7);
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-icon .fa-heart {
+            font-size: 1.75rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-icon .fa-heart.fa-regular {
+            color: var(--color-secondary);
+            opacity: 0.7;
+        }
+
+        .card-icon .fa-heart.fa-solid {
+            color: var(--color-favorite);
+            text-shadow: 0 0 15px var(--favorite-glow);
+            transform: scale(1.1);
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1.1); }
+        }
+
+        .card-icon .fa-heart.animate {
+            animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .full-text {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-slow), margin-top var(--transition-slow);
+        }
+
+        .full-text p {
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .list-card.expanded .full-text {
+            max-height: 1000px;
+            margin-top: var(--spacing-md);
+        }
+
+        .news-card-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            margin-right: var(--spacing-lg);
+            flex-shrink: 0;
+        }
+        /* ===========================================
+           FILTER COMPONENTS
+           =========================================== */
+        .filters-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            padding: 0 var(--spacing-lg);
+            border-radius: var(--radius-md);
+        }
+
+        .search-bar i {
+            margin-right: var(--spacing-md);
+            color: var(--color-secondary);
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            height: 50px;
+            font-size: var(--font-size-base);
+            font-family: var(--font-family);
+            color: var(--color-primary);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--color-secondary);
+            opacity: 0.8;
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .category-pill {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-secondary);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .category-pill:hover {
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--color-primary);
+        }
+
+        .category-pill.active {
+            background: var(--color-background);
+            color: #0952f6;
+            box-shadow: var(--shadow-sm);
+            border-color: transparent;
+        }
+
+
+
+        .list-card.hidden {
+            display: none;
+        }
+
+        /* ===========================================
+           EXAMEN DE CONCIENCIA COMPONENTS
+           =========================================== */
+        .examen-view {
+            display: none;
+            width: 100%;
+        }
+
+        .examen-view.active {
+            display: block;
+            animation: fadeIn var(--transition-slow);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            font-size: var(--font-size-xl);
+            margin-top: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: var(--spacing-md);
+        }
+
+        .examen-card, .examen-category-card {
+            cursor: pointer;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            margin-bottom: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            position: relative;
+        }
+
+        .examen-card:hover, .examen-category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .examen-category-card.is-favorite {
+            border-color: var(--color-favorite);
+        }
+
+        .examen-category-card .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .examen-section-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-top: var(--spacing-xl);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .examen-progress {
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            position: sticky;
+            top: -1.5rem;
+            z-index: 10;
+            background: rgba(253, 238, 244, 0.85);
+        }
+
+        .progress-bar-bg {
+            background: rgba(0,0,0,0.05);
+            border-radius: var(--radius-sm);
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--color-accent);
+            border-radius: var(--radius-sm);
+            transition: width 0.4s ease-out, box-shadow 0.4s ease;
+        }
+
+        .examen-progress.is-complete .progress-bar-fill {
+            box-shadow: 0 0 15px var(--color-accent);
+        }
+
+        .completion-prompt {
+            text-align: center;
+            font-weight: 600;
+            margin-top: var(--spacing-md);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+            height: 0;
+            transition: all var(--transition-slow);
+        }
+
+        .examen-progress.is-complete .completion-prompt {
+            opacity: 1;
+            transform: translateY(0);
+            height: 40px;
+        }
+
+        .save-button {
+            margin-left: var(--spacing-md);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--radius-sm);
+            background-color: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .save-button:hover {
+            transform: scale(1.05);
+        }
+
+        .examen-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .examen-item p {
+            flex-grow: 1;
+            transition: color var(--transition-normal);
+        }
+
+        .examen-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-right: var(--spacing-lg);
+        }
+
+        .action-icon i {
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            opacity: 0.4;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .action-icon i:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .examen-item.completed .check-icon i {
+            color: var(--color-accent);
+            opacity: 1;
+        }
+
+        .examen-item.completed p, .examen-item.not-completed p {
+            color: var(--color-secondary);
+        }
+
+        .examen-item.not-completed .x-icon i {
+            color: var(--color-danger);
+            opacity: 1;
+        }
+
+        .action-button {
+            display: block;
+            width: 100%;
+            padding: 1.25rem;
+            margin-top: var(--spacing-md);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 18px;
+            cursor: pointer;
+            text-align: center;
+            transition: all var(--transition-fast);
+        }
+
+        .action-button:hover {
+            background: rgba(255,255,255,0.8);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        /* ===========================================
+           MENU PAGE STYLES
+           =========================================== */
+        .user-profile-card {
+            padding: var(--spacing-xl);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            border-radius: var(--radius-lg);
+        }
+
+        .user-profile-card .fa-user-circle {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+            opacity: 0.8;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: var(--color-primary);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: background-color var(--transition-fast);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(0,0,0,0.03);
+        }
+
+        .menu-item i {
+            width: 30px;
+            margin-right: var(--spacing-lg);
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            opacity: 0.6;
+        }
+
+        .menu-item span {
+            font-weight: 500;
+        }
+
+        .logout-button {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            font-weight: 600;
+            text-align: center;
+            border-radius: var(--radius-lg);
+        }
+
+        .logout-button i {
+            color: #b91c1c !important;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <nav class="main-nav glassy">
+             <a class="nav-item active" data-target="page-inicio"><i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span></a>
+            <a class="nav-item" data-target="page-lecturas"><i class="fa-solid fa-book-open-reader"></i><span class="nav-text">Lecturas</span></a>
+            <a class="nav-item" data-target="page-oraciones"><i class="fa-solid fa-cross"></i><span class="nav-text">Oraciones</span></a>
+            <a class="nav-item" data-target="page-examen"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="nav-text">Examen</span></a>
+            <a class="nav-item" data-target="page-noticias"><i class="fa-regular fa-newspaper"></i><span class="nav-text">Noticias</span></a>
+            <a class="nav-item" data-target="page-favoritos"><i class="fa-solid fa-heart"></i><span class="nav-text">Favoritos</span></a>
+            <a class="nav-item" data-target="page-acerca"><i class="fa-solid fa-circle-info"></i><span class="nav-text">Acerca</span></a>
+            <a class="nav-item" data-target="page-menu"><i class="fa-solid fa-bars"></i><span class="nav-text">Menú</span></a>
+        </nav>
+        <div class="main-content-wrapper">
+            <main class="page-content active" id="page-inicio" data-color="var(--bg-inicio)"><div class="page-header"><h2>Bienvenido a Apostol</h2><p>Tu compañero espiritual católico para el día a día.</p></div></main>
+            <main class="page-content" id="page-lecturas" data-color="var(--bg-lecturas)"><div class="page-header"><h2>Lecturas del Día</h2><p>Viernes, 29 de Agosto de 2025</p></div><div class="content-card-wrapper"><div class="content-card glassy"><h3>Primera Lectura</h3><p><strong>Lectura de la primera carta del apóstol san Pablo...</strong></p></div></div></main>
+            <main class="page-content" id="page-oraciones" data-color="var(--bg-oraciones)">
+                 <div class="page-header"><h2>Oraciones</h2><p>Encuentra oraciones para cada momento y necesidad.</p></div>
+
+                <div class="filters-container">
+                    <div class="search-bar glassy">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="prayer-search-input" placeholder="Buscar por nombre...">
+                    </div>
+                    <div class="category-filters">
+                        <button class="category-pill active" data-category="all">Todas</button>
+                        <button class="category-pill" data-category="basic">Básicas</button>
+                        <button class="category-pill" data-category="marian">Marianas</button>
+                        <button class="category-pill" data-category="healing">Sanación</button>
+                        <button class="category-pill" data-category="other">Otras</button>
+                    </div>
+                </div>
+
+                <div class="content-card-wrapper" id="prayers-list">
+                    <div class="list-card glassy" data-category="basic"><div class="card-content"><h3>Padre Nuestro</h3><p>La oración que Jesús nos enseñó.</p><div class="full-text"><p>Padre nuestro que estás en el cielo...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="marian"><div class="card-content"><h3>Ave María</h3><p>Oración a la Santísima Virgen María.</p><div class="full-text"><p>Dios te salve, María...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="basic"><div class="card-content"><h3>Gloria</h3><p>Doxología a la Santísima Trinidad.</p><div class="full-text"><p>Gloria al Padre, y al Hijo...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="marian"><div class="card-content"><h3>La Salve</h3><p>Oración de alabanza a María.</p><div class="full-text"><p>Dios te salve, Reina y Madre...</p></div></div><div class="card-icon"><i class="fa-solid fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="healing"><div class="card-content"><h3>Oración por los Enfermos</h3><p>Petición de sanación y fortaleza.</p><div class="full-text"><p>Señor, Padre Santo...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="other"><div class="card-content"><h3>Alma de Cristo</h3><p>Oración de San Ignacio de Loyola.</p><div class="full-text"><p>Alma de Cristo, santifícame...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                </div>
+            </main>
+            <main class="page-content" id="page-noticias" data-color="var(--bg-noticias)">
+                 <div class="page-header"><h2>Noticias</h2><p>Las últimas noticias del Vaticano y del mundo católico.</p></div>
+
+                <div class="filters-container">
+                    <div class="category-filters">
+                        <button class="category-pill active" data-source="all">Todas las Fuentes</button>
+                        <button class="category-pill" data-source="vatican">Vatican News</button>
+                        <button class="category-pill" data-source="aci">ACI Prensa</button>
+                    </div>
+                </div>
+
+                <div class="content-card-wrapper" id="news-list">
+                    <div class="list-card glassy" data-source="vatican"><img src="https://picsum.photos/80/80?random=1" alt="Papa" class="news-card-image"><div class="card-content"><h3>Papa Francisco anuncia nuevo consistorio</h3><p>VATICAN NEWS</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="aci"><img src="https://picsum.photos/80/80?random=2" alt="Familia" class="news-card-image"><div class="card-content"><h3>Importancia de la familia en la sociedad</h3><p>ACI PRENSA</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="vatican"><img src="https://picsum.photos/80/80?random=3" alt="IA" class="news-card-image"><div class="card-content"><h3>El Vaticano publica directrices sobre IA</h3><p>VATICAN NEWS</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="aci"><img src="https://picsum.photos/80/80?random=4" alt="Liturgia" class="news-card-image"><div class="card-content"><h3>Nuevas orientaciones sobre liturgia dominical</h3><p>ACI PRENSA</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-source="vatican"><img src="https://picsum.photos/80/80?random=5" alt="Papa Francisco" class="news-card-image"><div class="card-content"><h3>Papa Francisco visita comunidad marginada</h3><p>VATICAN NEWS</p></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                </div>
+            </main>
+            <main class="page-content" id="page-examen" data-color="var(--bg-examen)">
+                <div class="content-card-wrapper">
+                    <div id="examen-main-view" class="examen-view active">
+                        <div class="page-header"><h2>Examen de Conciencia</h2><p>Revisa un examen anterior o comienza una nueva reflexión.</p></div>
+                        <h2 class="section-header">Exámenes Guardados</h2>
+                        <div id="saved-exams-list"></div>
+                        <button id="start-new-exam-btn" class="action-button">Iniciar Nuevo Examen</button>
+                    </div>
+                    <div id="examen-new-selection-view" class="examen-view">
+                        <div class="page-header"><h2>Iniciar Nuevo Examen</h2><p>Selecciona una guía para tu reflexión.</p></div>
+                        <div id="examen-category-list"></div>
+                        <button id="back-to-main-examen-btn" class="action-button" style="background: none; color: var(--text-secondary);">‹ Volver</button>
+                    </div>
+                    <div id="examen-interactive-view" class="examen-view">
+                        <div id="examen-active-title" class="page-header"></div>
+                        <div id="examen-interactive-content"></div>
+                    </div>
+                </div>
+            </main>
+            <main class="page-content" id="page-favoritos" data-color="var(--bg-favoritos)"><div class="page-header"><h2>Mis Favoritos</h2></div><div class="content-card-wrapper"><div class="content-card glassy"><h3>Guías de Examen Favoritas</h3><div id="favoritos-examenes-list"></div></div></div></main>
+
+            <main class="page-content" id="page-acerca" data-color="var(--bg-acerca)">
+                <div class="page-header">
+                    <h2>Acerca de Apostol</h2>
+                    <p>Conoce más sobre tu compañero espiritual</p>
+                </div>
+
+                <div class="content-card-wrapper">
+                    <div class="content-card glassy">
+                        <h3><i class="fa-solid fa-cross"></i> Nuestra Misión</h3>
+                        <p>Apostol es tu compañero espiritual católico diseñado para acompañarte en tu camino de fe. Nuestra misión es facilitar el encuentro diario con Dios a través de herramientas prácticas y espirituales que fortalecen tu relación con Cristo y la Iglesia.</p>
+                    </div>
+
+                    <div class="content-card glassy">
+                        <h3><i class="fa-solid fa-heart"></i> Lo que Ofrecemos</h3>
+                        <ul style="padding-left: var(--spacing-md);">
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Lecturas Diarias:</strong> Accede a las lecturas bíblicas del día con explicaciones y reflexiones.</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Oraciones Católicas:</strong> Una colección completa de oraciones tradicionales y contemporáneas.</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Examen de Conciencia:</strong> Guías personalizadas para la reflexión espiritual según tu edad y situación.</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Noticias del Vaticano:</strong> Mantente informado sobre las últimas noticias de la Iglesia Católica.</li>
+                            <li><strong>Favoritos Personales:</strong> Guarda y organiza tu contenido espiritual favorito.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-card glassy">
+                        <h3><i class="fa-solid fa-shield-halved"></i> Basado en la Tradición</h3>
+                        <p>Todos nuestros contenidos están inspirados en la Sagrada Escritura, la Tradición de la Iglesia Católica, el Catecismo y la espiritualidad de los santos. Apostol respeta y promueve la doctrina católica en todas sus secciones.</p>
+                    </div>
+
+                    <div class="content-card glassy">
+                        <h3><i class="fa-solid fa-users"></i> Para Toda la Comunidad</h3>
+                        <p>Apostol está diseñado para católicos de todas las edades y situaciones de vida. Desde niños aprendiendo las primeras oraciones, hasta jóvenes discerniendo su vocación, adultos fortaleciendo su fe, y ancianos profundizando su relación con Dios.</p>
+                    </div>
+
+                    <div class="content-card glassy">
+                        <h3><i class="fa-solid fa-mobile-screen"></i> Tecnología al Servicio de la Fe</h3>
+                        <p>Utilizamos la mejor tecnología para hacer que tu experiencia espiritual sea fluida y accesible. Nuestra aplicación web responsiva funciona perfectamente en móviles, tablets y computadoras, permitiéndote conectar con Dios dondequiera que estés.</p>
+                    </div>
+
+                    <div class="content-card glassy">
+                        <h3><i class="fa-solid fa-pray"></i> Únete a Nuestra Comunidad</h3>
+                        <p>Apostol no es solo una aplicación, es una comunidad de fe. Miles de católicos alrededor del mundo usan Apostol diariamente para nutrir su espiritualidad. Únete a nosotros en este camino de crecimiento espiritual y fortalece tu relación con Cristo.</p>
+                        <div style="text-align: center; margin-top: var(--spacing-lg);">
+                            <p style="font-style: italic; color: var(--color-secondary);">"Que el Señor Jesús esté siempre en tu corazón y te guíe en tu camino espiritual."</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <main class="page-content" id="page-menu" data-color="var(--bg-menu)">
+                <div class="page-header"><h2>Menú</h2></div>
+                <div class="content-card-wrapper">
+                    <div class="glassy user-profile-card">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <h3>Usuario de Ejemplo</h3>
+                        <p>usuario@ejemplo.com</p>
+                    </div>
+                    <div class="glassy" style="border-radius: 20px; overflow: hidden; margin-bottom: 1rem;">
+                        <a href="#" class="menu-item"><i class="fa-solid fa-book-bible"></i><span>Biblia Católica</span></a>
+                        <a href="#" class="menu-item"><i class="fa-solid fa-book-open"></i><span>Catecismo</span></a>
+                    </div>
+                    <div class="glassy" style="border-radius: 20px; overflow: hidden; margin-bottom: 1rem;">
+                        <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i><span>Preferencias</span></a>
+                        <a href="#" class="menu-item" onclick="event.preventDefault(); switchPage('page-acerca');"><i class="fa-solid fa-circle-info"></i><span>Acerca de Apostol</span></a>
+                    </div>
+                     <div class="glassy logout-button">
+                        <a href="#" class="menu-item" style="justify-content: center; border-bottom: none;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+
+        <div class="save-message" id="saveMessage">
+            <i class="fa-solid fa-check-circle"></i> ¿Deseas guardar tu progreso?
+        </div>
+    </div>
+
+<script>
+    const examenData = { "categories": [{"title":"Para Todos","sections":[{"title":"En mi relación con Dios","questions":["¿He asistido fielmente a misa los domingos y en días santos?","¿He usado el nombre del Señor de forma respetuosa?","¿He hecho un esfuerzo suficiente por rezar todos los días?","¿He recibido la Sagrada Comunión en estado de gracia?","¿He confiado en la misericordia de Dios?"]},{"title":"En mi relación con los demás","questions":["¿He evitado difundir mentiras o chismes?","¿He evitado juzgar a otros y desearles mal?","¿He perdonado a quienes me han ofendido?","¿He ayudado a quienes necesitan apoyo?","¿He mostrado respeto a mis padres y mayores?"]},{"title":"En mi relación conmigo mismo","questions":["¿He sido responsable en mis tareas y obligaciones?","¿He respetado mi cuerpo como templo del Espíritu Santo?","¿He evitado abusar del alcohol u otras sustancias?","¿He controlado mis pensamientos, resistiendo los que son malos?","¿He usado los medios de entretenimiento sabiamente?"]}]},{"title":"Para Niños","sections":[{"title":"Con Dios","questions":["¿He rezado al despertarme y antes de dormir?","¿He agradecido a Dios por la comida?"]},{"title":"Con los Demás","questions":["¿He sido obediente y respetuoso con mis padres?","¿He evitado mentir o engañar?","¿He sido cariñoso con mi familia?"]}]},{"title":"Para Jóvenes","sections":[{"title":"Con Dios","questions":["¿He ido a misa los domingos con buena actitud?","¿He rezado todos los días?","¿He leído la Biblia?"]},{"title":"Con los Demás","questions":["¿He evitado ser rebelde o irrespetuoso con mis padres y maestros?","¿He evitado alimentar rencores?","¿He evitado mirar a otros con lujuria?"]}]}] };
+
+    // --- SIMULATED SAVED DATA ---
+    let savedExams = [
+        { categoryIndex: 0, date: "28 de Agosto, 2025", completed: [0, 1, 4, 5, 7, 8, 10, 11, 13, 14], notCompleted: [2, 3, 6, 9, 12] },
+        { categoryIndex: 2, date: "25 de Agosto, 2025", completed: [0, 1, 2, 4, 5], notCompleted: [3] },
+        { categoryIndex: 1, date: "22 de Agosto, 2025", completed: [0, 1, 2, 3, 4], notCompleted: [] }
+    ];
+
+    // ===========================================
+    // APPLICATION INITIALIZATION
+    // ===========================================
+    document.addEventListener('DOMContentLoaded', function () {
+        initializeApp();
+    });
+
+    // ===========================================
+    // MAIN INITIALIZATION FUNCTION
+    // ===========================================
+    function initializeApp() {
+        // Initialize all modules
+        initializeNavigation();
+        initializeFavorites();
+        initializePrayers();
+        initializeNews();
+        initializeExamen();
+        initializeTheme();
+
+        // Set initial page
+        setInitialPage();
+    }
+
+    // ===========================================
+    // NAVIGATION MODULE
+    // ===========================================
+    function initializeNavigation() {
+        const navItems = document.querySelectorAll('.nav-item');
+        const pages = document.querySelectorAll('.page-content');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage(item.getAttribute('data-target'));
+            });
+        });
+
+        function switchPage(targetId, params = {}) {
+            pages.forEach(page => page.classList.remove('active'));
+            navItems.forEach(item => item.classList.remove('active'));
+
+            const targetPage = document.getElementById(targetId);
+            const targetNavItem = document.querySelector(`.nav-item[data-target="${targetId}"]`);
+
+            if (targetPage && targetNavItem) {
+                targetPage.classList.add('active');
+                targetNavItem.classList.add('active');
+                const newColor = targetPage.dataset.color || 'var(--bg-inicio)';
+                document.body.style.background = newColor;
+
+                if (targetId === 'favoritos') renderFavoritesPage();
+                if (targetId === 'examen') {
+                    if (params.reviewSavedIndex !== undefined) {
+                        viewSavedExamen(params.reviewSavedIndex);
+                    } else if (params.startNewIndex !== undefined) {
+                        startExamen(params.startNewIndex);
+                    } else {
+                        showExamenMainView();
+                    }
+                }
+            }
+        }
+
+        // Expose switchPage globally for other modules
+        window.switchPage = switchPage;
+    }
+
+    // ===========================================
+    // THEME MODULE
+    // ===========================================
+    function initializeTheme() {
+        // Theme initialization if needed
+    }
+
+    // ===========================================
+    // SET INITIAL PAGE
+    // ===========================================
+    function setInitialPage() {
+        const initialPage = document.querySelector('.page-content.active');
+        if (initialPage) {
+            document.body.style.background = initialPage.dataset.color;
+        }
+    }
+
+    // ===========================================
+    // FAVORITES MODULE
+    // ===========================================
+    function initializeFavorites() {
+        const favoriteIcons = document.querySelectorAll('.card-icon');
+
+        function toggleFavorite(event) {
+            event.stopPropagation();
+            const icon = event.currentTarget.querySelector('.fa-heart');
+            const isFavorited = icon.classList.contains('fa-solid');
+            if (isFavorited) {
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-regular');
+            } else {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid');
+                icon.classList.add('animate');
+                icon.addEventListener('animationend', () => icon.classList.remove('animate'), { once: true });
+            }
+        }
+
+        favoriteIcons.forEach(icon => icon.addEventListener('click', toggleFavorite));
+    }
+
+    // ===========================================
+    // PRAYERS MODULE
+    // ===========================================
+    function initializePrayers() {
+        const prayerCardContents = document.querySelectorAll('#page-oraciones .card-content');
+        const searchInput = document.getElementById('prayer-search-input');
+        const categoryPills = document.querySelectorAll('.category-pill');
+        const prayerCards = document.querySelectorAll('#prayers-list .list-card');
+
+        function togglePrayerText(event) {
+            const card = event.currentTarget.closest('.list-card');
+            if (card) card.classList.toggle('expanded');
+        }
+
+        prayerCardContents.forEach(content => content.addEventListener('click', togglePrayerText));
+
+        // Prayer Filter and Search Logic
+        function filterPrayers() {
+            const searchText = searchInput.value.toLowerCase();
+            const activeCategory = document.querySelector('.category-pill.active').dataset.category;
+            prayerCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const category = card.dataset.category;
+                const searchMatch = title.includes(searchText);
+                const categoryMatch = activeCategory === 'all' || category === activeCategory;
+                card.classList.toggle('hidden', !(searchMatch && categoryMatch));
+            });
+        }
+
+        searchInput.addEventListener('input', filterPrayers);
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelector('.category-pill.active').classList.remove('active');
+                pill.classList.add('active');
+                filterPrayers();
+            });
+        });
+    }
+
+    // ===========================================
+    // NEWS MODULE
+    // ===========================================
+    function initializeNews() {
+        const sourcePills = document.querySelectorAll('.category-pill[data-source]');
+        const newsCards = document.querySelectorAll('#news-list .list-card');
+
+        function filterNews() {
+            const activeSource = document.querySelector('.category-pill[data-source].active').dataset.source;
+            newsCards.forEach(card => {
+                const source = card.dataset.source;
+                const sourceMatch = activeSource === 'all' || source === activeSource;
+                card.classList.toggle('hidden', !sourceMatch);
+            });
+        }
+
+        sourcePills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                // Remove active class from currently active source pill
+                const currentActive = document.querySelector('.category-pill[data-source].active');
+                if (currentActive) currentActive.classList.remove('active');
+                pill.classList.add('active');
+                filterNews();
+            });
+        });
+    }
+
+    // ===========================================
+    // EXAMEN MODULE
+    // ===========================================
+    function initializeExamen() {
+        let examenFavorites = new Array(examenData.categories.length).fill(false);
+        const examenMainView = document.getElementById('examen-main-view');
+        const newSelectionView = document.getElementById('examen-new-selection-view');
+        const interactiveView = document.getElementById('examen-interactive-view');
+        const savedExamsContainer = document.getElementById('saved-exams-list');
+        const categoryListContainer = document.getElementById('examen-category-list');
+        const interactiveContentContainer = document.getElementById('examen-interactive-content');
+        const examenActiveTitle = document.getElementById('examen-active-title');
+
+        document.getElementById('start-new-exam-btn').addEventListener('click', showNewExamSelection);
+        document.getElementById('back-to-main-examen-btn').addEventListener('click', showExamenMainView);
+
+        function showExamenMainView() {
+            renderExamenHomePage();
+            newSelectionView.classList.remove('active');
+            interactiveView.classList.remove('active');
+            examenMainView.classList.add('active');
+        }
+
+        function showNewExamSelection() {
+            renderNewExamGuides();
+            examenMainView.classList.remove('active');
+            interactiveView.classList.remove('active');
+            newSelectionView.classList.add('active');
+        }
+
+        function renderExamenHomePage() {
+            savedExamsContainer.innerHTML = '';
+            if (savedExams.length === 0) {
+                savedExamsContainer.innerHTML = `<p style="text-align: center; color: var(--text-secondary);">No tienes exámenes guardados.</p>`;
+            } else {
+                savedExams.forEach((exam, index) => {
+                    const category = examenData.categories[exam.categoryIndex];
+                    const total = exam.completed.length + exam.notCompleted.length;
+                    const card = document.createElement('div');
+                    card.className = `glassy examen-card`;
+                    card.innerHTML = `<h4>${category.title}</h4><p>${exam.date} - ${total} preguntas respondidas</p>`;
+                    card.addEventListener('click', () => viewSavedExamen(index));
+                    savedExamsContainer.appendChild(card);
+                });
+            }
+        }
+
+        function renderNewExamGuides() {
+            categoryListContainer.innerHTML = '';
+            examenData.categories.forEach((category, index) => {
+                const isFavorite = examenFavorites[index];
+                const card = document.createElement('div');
+                card.className = `glassy examen-category-card ${isFavorite ? 'is-favorite' : ''}`;
+                card.innerHTML = `<div class="card-icon"><i class="fa-heart ${isFavorite ? 'fa-solid' : 'fa-regular'}"></i></div><h4>${category.title}</h4><p>Una guía para ${category.title.toLowerCase()}.</p>`;
+                card.addEventListener('click', () => startExamen(index));
+                const heart = card.querySelector('.card-icon');
+                heart.addEventListener('click', (e) => { e.stopPropagation(); toggleExamenFavorite(index, card, heart.querySelector('.fa-heart')); });
+                categoryListContainer.appendChild(card);
+            });
+        }
+
+        function toggleExamenFavorite(index, cardElement, heartElement) {
+            examenFavorites[index] = !examenFavorites[index];
+            const isFavorite = examenFavorites[index];
+            cardElement.classList.toggle('is-favorite', isFavorite);
+            heartElement.classList.toggle('fa-solid', isFavorite);
+            heartElement.classList.toggle('fa-regular', !isFavorite);
+            if(isFavorite) { heartElement.classList.add('animate'); heartElement.addEventListener('animationend', () => heartElement.classList.remove('animate'), { once: true }); }
+        }
+
+        function renderInteractiveView(categoryIndex, mode = 'new', savedData = {}) {
+            const category = examenData.categories[categoryIndex];
+            examenActiveTitle.innerHTML = `<h2>${category.title}</h2><p>${mode === 'review' ? 'Revisando examen de: ' + savedData.date : 'Responde cada punto de reflexión.'}</p>`;
+            interactiveContentContainer.innerHTML = '';
+            let allQuestions = category.sections.flatMap(s => s.questions);
+            const progressElement = document.createElement('div');
+            progressElement.className = 'glassy examen-progress';
+            progressElement.innerHTML = `<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;"><span style="font-weight: 600;">Progreso</span><span class="examen-progress-text">0/${allQuestions.length} respondido</span></div><div class="progress-bar-bg"><div class="progress-bar-fill"></div></div><div class="completion-prompt"><span>¡Examen Completado!</span><button class="save-button">Guardar Resultados</button></div>`;
+            interactiveContentContainer.appendChild(progressElement);
+            if (mode === 'new') { progressElement.querySelector('.save-button').addEventListener('click', () => saveCurrentExamen(categoryIndex)); }
+            else { progressElement.querySelector('.completion-prompt').innerHTML = `<span>Examen del ${savedData.date}</span>`; }
+            let questionIndex = 0;
+            category.sections.forEach(section => {
+                const sectionTitle = document.createElement('h3'); sectionTitle.className = 'examen-section-title'; sectionTitle.textContent = section.title; interactiveContentContainer.appendChild(sectionTitle);
+                const sectionCard = document.createElement('div'); sectionCard.className = 'glassy';
+                section.questions.forEach(questionText => {
+                    const item = document.createElement('div'); item.className = 'examen-item'; item.dataset.index = questionIndex;
+                    item.innerHTML = `<div class="item-actions"><div class="action-icon check-icon" data-action="check"><i class="fa-solid fa-check"></i></div><div class="action-icon x-icon" data-action="x"><i class="fa-solid fa-times"></i></div></div><p>${questionText}</p>`;
+                    if (mode === 'new') { item.querySelectorAll('.action-icon').forEach(icon => icon.addEventListener('click', handleActionClick)); }
+                    else { if (savedData.completed.includes(questionIndex)) item.classList.add('completed'); if (savedData.notCompleted.includes(questionIndex)) item.classList.add('not-completed'); }
+                    sectionCard.appendChild(item); questionIndex++;
+                });
+                interactiveContentContainer.appendChild(sectionCard);
+            });
+            const backButton = document.createElement('button'); backButton.className = 'action-button'; backButton.textContent = '‹ Volver'; backButton.addEventListener('click', showExamenMainView); interactiveContentContainer.appendChild(backButton);
+            if (mode === 'new') {
+                const resetButton = document.createElement('button'); resetButton.className = 'action-button'; resetButton.textContent = 'Reiniciar Examen';
+                resetButton.addEventListener('click', () => { interactiveView.querySelectorAll('.examen-item').forEach(item => item.classList.remove('completed', 'not-completed')); updateExamenProgress(); });
+                interactiveContentContainer.appendChild(resetButton);
+            }
+            updateExamenProgress();
+            examenMainView.classList.remove('active'); newSelectionView.classList.remove('active'); interactiveView.classList.add('active');
+        }
+
+        function startExamen(categoryIndex) { renderInteractiveView(categoryIndex, 'new'); }
+        function viewSavedExamen(savedExamIndex) { const exam = savedExams[savedExamIndex]; renderInteractiveView(exam.categoryIndex, 'review', exam); }
+
+        function saveCurrentExamen(categoryIndex) {
+            const completed = Array.from(interactiveView.querySelectorAll('.examen-item.completed')).map(item => parseInt(item.dataset.index));
+            const notCompleted = Array.from(interactiveView.querySelectorAll('.examen-item.not-completed')).map(item => parseInt(item.dataset.index));
+            const newExam = { categoryIndex, date: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), completed, notCompleted };
+            savedExams.unshift(newExam); alert('Examen guardado exitosamente.'); showExamenMainView();
+        }
+
+        function handleActionClick(event) {
+            event.stopPropagation();
+            const icon = event.currentTarget; const item = icon.closest('.examen-item'); const action = icon.dataset.action;
+            const wasCompleted = item.classList.contains('completed'); const wasNotCompleted = item.classList.contains('not-completed');
+            item.classList.remove('completed', 'not-completed');
+            if (action === 'check' && !wasCompleted) item.classList.add('completed');
+            else if (action === 'x' && !wasNotCompleted) item.classList.add('not-completed');
+            updateExamenProgress();
+        }
+
+        function updateExamenProgress() {
+            const allItems = interactiveView.querySelectorAll('.examen-item'); if (allItems.length === 0) return;
+            const answeredItems = interactiveView.querySelectorAll('.examen-item.completed, .examen-item.not-completed');
+            const progressBarFill = interactiveView.querySelector('.progress-bar-fill'); const progressContainer = interactiveView.querySelector('.examen-progress');
+            const progressText = interactiveView.querySelector('.examen-progress-text');
+            const percentage = (answeredItems.length / allItems.length) * 100;
+            progressBarFill.style.width = percentage + '%';
+            progressText.textContent = `${answeredItems.length}/${allItems.length} respondido`;
+            if (percentage === 100) { progressContainer.classList.add('is-complete'); } else { progressContainer.classList.remove('is-complete'); }
+        }
+
+        function renderFavoritesPage() {
+            const container = document.getElementById('favoritos-examenes-list'); container.innerHTML = '';
+            const favsWithIndices = [];
+            examenFavorites.forEach((isFav, index) => { if (isFav) favsWithIndices.push({ ...examenData.categories[index], index }); });
+            if (favsWithIndices.length === 0) { container.innerHTML = '<p style="padding: 1rem 0; color: var(--text-secondary);">No has marcado ninguna guía como favorita.</p>'; }
+            else {
+                favsWithIndices.forEach(fav => {
+                    const item = document.createElement('a'); item.className = 'list-card glassy'; item.href = '#';
+                    item.innerHTML = `<div class="card-content" style="padding-right: 0;"><h4>${fav.title}</h4></div>`;
+                    item.onclick = (e) => { e.preventDefault(); switchPage('examen', { startNewIndex: fav.index }); };
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        showExamenMainView();
+    }
+</script>
+</body>
+</html>

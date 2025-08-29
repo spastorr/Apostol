@@ -1,0 +1,64 @@
+/* ===========================================
+   THEME SYSTEM & CSS VARIABLES
+   =========================================== */
+:root {
+    /* Colors */
+    --color-primary: #1c2a4e;
+    --color-secondary: #657391;
+    --color-accent: #22c55e;
+    --color-danger: #ef4444;
+    --color-favorite: #ff385c;
+    --color-background: #ffffff;
+
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: rgba(0, 0, 0, 0.05);
+
+    /* Effects */
+    --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+    --favorite-glow: rgba(255, 56, 92, 0.7);
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-size-xs: 0.65rem;
+    --font-size-sm: 0.9rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.2rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2.5rem;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Border Radius */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+
+    /* Layout */
+    --sidebar-width: 240px;
+    --container-max-width: 900px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease-out;
+
+    /* Page Background Colors */
+    --bg-inicio: #eaf2ff;
+    --bg-lecturas: #fdf8e9;
+    --bg-oraciones: #e7f8f2;
+    --bg-noticias: #f0f4f8;
+    --bg-examen: #fdeef4;
+    --bg-favoritos: #f9f2ff;
+    --bg-acerca: #f0f9ff;
+    --bg-menu: #feefea;
+}

@@ -1,0 +1,376 @@
+/* ===========================================
+   AUTHENTICATION MODALS - IMPROVED LEGIBILITY
+   =========================================== */
+.auth-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+    padding: var(--spacing-md);
+    box-sizing: border-box;
+}
+
+.auth-modal-content {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-lg);
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+    max-width: 450px;
+    width: 100%;
+}
+
+/* Enhanced modal background for better contrast */
+.auth-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%);
+    pointer-events: none;
+}
+
+.auth-close-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: var(--font-size-lg);
+    color: var(--color-secondary);
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 10001;
+}
+
+.auth-close-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================================
+   AUTHENTICATION FORM ELEMENTS
+   =========================================== */
+.auth-modal input[type="email"],
+.auth-modal input[type="text"],
+.auth-modal input[type="password"] {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    outline: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.auth-modal input[type="email"]:focus,
+.auth-modal input[type="text"]:focus,
+.auth-modal input[type="password"]:focus {
+    border-color: var(--color-accent);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.15);
+}
+
+.auth-modal input::placeholder {
+    color: var(--color-secondary);
+    opacity: 0.7;
+}
+
+.auth-modal button[type="submit"],
+.auth-modal button:not(.auth-close-btn) {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: var(--spacing-md);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.auth-modal button[type="submit"]:hover,
+.auth-modal button:not(.auth-close-btn):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.auth-modal button[type="submit"]:active,
+.auth-modal button:not(.auth-close-btn):active {
+    transform: translateY(0);
+}
+
+/* Enhanced typography for modals */
+.auth-modal h2 {
+    color: var(--color-primary);
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.auth-modal h3 {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin: 0;
+}
+
+.auth-modal p {
+    color: var(--color-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.auth-modal label {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Better spacing for modal sections */
+.auth-modal .preference-section {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    padding: var(--spacing-lg);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Secondary button styles */
+.auth-modal button:not(.auth-close-btn):not([type="submit"]) {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.auth-modal button:not(.auth-close-btn):not([type="submit"]):hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2);
+}
+
+/* Form validation styles */
+.auth-modal input:invalid {
+    border-color: #ef4444;
+}
+
+.auth-modal input:focus:invalid {
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
+}
+
+/* Password strength indicator */
+.password-strength {
+    display: flex;
+    gap: 4px;
+    margin-top: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.password-strength .strength-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+.password-strength.weak .strength-bar:nth-child(1) { background: #ef4444; }
+.password-strength.medium .strength-bar:nth-child(1),
+.password-strength.medium .strength-bar:nth-child(2) { background: #f59e0b; }
+.password-strength.strong .strength-bar { background: #22c55e; }
+
+/* Logout button specific styles */
+#logoutFromPreferencesBtn {
+    position: relative;
+    overflow: hidden;
+}
+
+#logoutFromPreferencesBtn:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: #dc2626 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+}
+
+#logoutFromPreferencesBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+}
+
+/* Logout confirmation modal animations */
+@keyframes pulseWarning {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Logout confirmation modal button styles */
+#confirmLogoutBtn:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: #dc2626 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+}
+
+#confirmLogoutBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+}
+
+#cancelLogoutBtn:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+#cancelLogoutBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced close button for logout modal */
+#closeLogoutConfirmModal:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+    transform: scale(1.1);
+}
+
+#closeLogoutConfirmModal:hover i {
+    color: #dc2626 !important;
+}
+
+/* Preferences profile avatar styling */
+#preferencesProfileAvatar {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments for modals */
+@media (max-width: 480px) {
+    .auth-modal {
+        padding: var(--spacing-sm);
+    }
+
+    .auth-modal-content {
+        max-width: 95vw;
+        padding: var(--spacing-md);
+    }
+
+    .auth-modal h2 {
+        font-size: 1.25rem;
+    }
+
+    #preferencesProfileAvatar {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.25rem !important;
+    }
+}
+
+/* ===========================================
+   TOGGLE SWITCHES
+   =========================================== */
+.toggle-switch input:checked + span {
+    background: var(--color-accent) !important;
+}
+
+.toggle-switch input:checked + span + span {
+    left: 27px !important;
+    background: white !important;
+}
+
+.toggle-switch:hover span {
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* ===========================================
+   SEARCH CLOSE BUTTON - SIMPLE & CENTERED
+   =========================================== */
+.search-close-btn {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 3;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-close-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 3px 8px rgba(239, 68, 68, 0.2);
+}
+
+.search-close-btn:active {
+    transform: scale(0.95);
+}
+
+.search-close-btn i {
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    display: block;
+}
+
+.search-close-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
+}

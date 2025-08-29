@@ -1,0 +1,295 @@
+/* ===========================================
+   ANIMATIONS & TRANSITIONS
+   =========================================== */
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide Up Animation */
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide In Right Animation */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Slide Out Right Animation */
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Gradient Shift Animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%, 100% {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        transform: translateY(-2px) scale(1.08);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+    }
+}
+
+/* Indicator Pulse Animation */
+@keyframes indicatorPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+    50% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.9); }
+}
+
+/* Fade Out Animation */
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ===========================================
+   SEARCH BUTTONS ANIMATIONS
+   =========================================== */
+.search-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--color-secondary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-toggle-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 50%;
+}
+
+.search-toggle-btn:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+    color: var(--color-primary);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+}
+
+.search-toggle-btn:hover::before {
+    opacity: 1;
+}
+
+.search-toggle-btn:active {
+    transform: translateY(0) scale(0.95);
+    transition: all 0.1s ease;
+}
+
+/* Ripple effect for click feedback */
+.search-toggle-btn:active::before {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.2);
+}
+
+.search-toggle-btn i {
+    font-size: 18px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+    transition: transform 0.2s ease;
+}
+
+.search-toggle-btn:hover i {
+    transform: scale(1.1);
+}
+
+/* Estado activo cuando la búsqueda está abierta */
+.sticky-page-header .search-section.active ~ .categories-section .search-toggle-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    animation: pulse 2s infinite;
+    transform: translateY(-2px) scale(1.05);
+}
+
+.sticky-page-header .search-section.active ~ .categories-section .search-toggle-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+    transform: translateY(-3px) scale(1.08);
+}
+
+.sticky-page-header .search-section.active ~ .categories-section .search-toggle-btn::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    opacity: 1;
+}
+
+/* Indicador sutil cuando la búsqueda está disponible */
+.search-toggle-btn::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    z-index: 3;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.search-toggle-btn:hover::after {
+    opacity: 1;
+    transform: scale(1);
+    animation: indicatorPulse 2s infinite;
+}
+
+/* ===========================================
+   AUTHENTICATION STATUS ICON
+   =========================================== */
+.auth-status-icon {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+}
+
+.auth-status-icon:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+/* Quick logout button styles */
+.quick-logout-btn {
+    opacity: 0;
+    transform: scale(0.8) translateX(10px);
+    transition: all var(--transition-fast);
+}
+
+.auth-status-container:hover .quick-logout-btn,
+.quick-logout-btn:hover {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+}
+
+.quick-logout-btn:hover {
+    background: rgba(239, 68, 68, 1) !important;
+    transform: scale(1.1) translateX(0);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+}
+
+.quick-logout-btn:active {
+    transform: scale(0.95) translateX(0);
+}
+
+/* Show logout button when visible */
+.quick-logout-btn.show {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+}
+
+/* ===========================================
+   DONATION BUTTON ANIMATIONS
+   =========================================== */
+.donation-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.donation-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+}
+
+.donation-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+}
+
+.donation-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6) !important;
+}
+
+.donation-button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+}
+
+.donation-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.donation-button:hover::before {
+    left: 100%;
+}

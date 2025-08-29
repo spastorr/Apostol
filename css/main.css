@@ -1,0 +1,18 @@
+/* ===========================================
+   MAIN CSS FILE - IMPORTS ALL MODULES
+   =========================================== */
+
+/* Import external fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+/* Import Font Awesome */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+/* Import our CSS modules */
+@import 'variables.css';
+@import 'reset.css';
+@import 'layout.css';
+@import 'components.css';
+@import 'forms.css';
+@import 'animations.css';
+@import 'responsive.css';

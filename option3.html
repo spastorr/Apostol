@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostol - Spiritual Companion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ===========================================
+            THEME SYSTEM & CSS VARIABLES
+            =========================================== */
+        :root {
+            /* Colors */
+            --color-primary: #1c2a4e;
+            --color-secondary: #657391;
+            --color-accent: #22c55e;
+            --color-danger: #ef4444;
+            --color-favorite: #ff385c;
+            --color-background: #ffffff;
+
+            /* Glass Effect */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: rgba(0, 0, 0, 0.05);
+
+            /* Effects */
+            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --favorite-glow: rgba(255, 56, 92, 0.7);
+
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-size-xs: 0.65rem;
+            --font-size-sm: 0.9rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.2rem;
+            --font-size-xl: 1.5rem;
+            --font-size-2xl: 2.5rem;
+
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+
+            /* Border Radius */
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 30px;
+
+            /* Layout */
+            --sidebar-width: 240px;
+            --container-max-width: 900px;
+
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease-out;
+
+            /* Page Background Colors */
+            --bg-inicio: #eaf2ff;
+            --bg-lecturas: #fdf8e9;
+            --bg-oraciones: #e7f8f2;
+            --bg-noticias: #f0f4f8;
+            --bg-examen: #fdeef4;
+            --bg-favoritos: #f9f2ff;
+            --bg-acerca: #f0f9ff;
+            --bg-menu: #feefea;
+        }
+
+        /* ===========================================
+            BASE STYLES & RESET
+            =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { height: 100%; }
+        
+        body {
+            font-family: var(--font-family);
+            color: var(--color-primary);
+            background: var(--bg-inicio);
+            transition: background 0.8s ease-in-out;
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+            LAYOUT SYSTEM
+            =========================================== */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .main-content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glassy {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===========================================
+            PAGE SYSTEM
+            =========================================== */
+        .page-content {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            overflow-y: auto;
+            padding: var(--spacing-lg);
+            padding-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        .page-content.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .page-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .page-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .page-content::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        /* ===========================================
+            SHARED COMPONENTS
+            =========================================== */
+        .page-header {
+            width: 100%;
+            max-width: var(--container-max-width);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding-top: var(--spacing-md);
+        }
+
+        .page-header h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .page-header p {
+            color: var(--color-secondary);
+        }
+
+        .content-card-wrapper {
+            width: 100%;
+            max-width: var(--container-max-width);
+        }
+
+        .content-card {
+            width: 100%;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+            text-align: left;
+        }
+
+        h3 {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary);
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--color-secondary);
+        }
+
+        /* ===========================================
+            NAVIGATION SYSTEM
+            =========================================== */
+        .main-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: var(--spacing-sm) 0;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            flex-grow: 1;
+            padding: var(--spacing-sm) 0;
+            transition: color var(--transition-fast), transform var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .nav-item .nav-text {
+            display: block;
+        }
+
+        .nav-item.active {
+            color: var(--color-primary);
+        }
+
+        .nav-item.active i {
+            transform: scale(1.1);
+        }
+
+        /* ===========================================
+            RESPONSIVE DESIGN
+            =========================================== */
+        @media (min-width: 768px) {
+            .app-container {
+                flex-direction: row;
+            }
+
+            .main-nav {
+                position: relative;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                width: var(--sidebar-width);
+                height: 100vh;
+                padding: var(--spacing-lg);
+                border-radius: 0;
+                border-right: 1px solid var(--glass-border);
+            }
+
+            .nav-item {
+                flex-direction: row;
+                justify-content: flex-start;
+                width: 100%;
+                padding: var(--spacing-md);
+                font-size: var(--font-size-base);
+                border-radius: var(--radius-md);
+                margin-bottom: var(--spacing-sm);
+            }
+
+            .nav-item i {
+                font-size: 1.2rem;
+                margin-right: var(--spacing-md);
+                margin-bottom: 0;
+            }
+
+            .nav-item:hover {
+                background: rgba(0,0,0,0.05);
+            }
+
+            .nav-item.active {
+                background: var(--color-background);
+                color: #0952f6;
+            }
+
+            .page-content {
+                padding: var(--spacing-xl) 4rem;
+                padding-bottom: var(--spacing-xl);
+            }
+        }
+
+        /* ===========================================
+            CARD COMPONENTS
+            =========================================== */
+        .list-card {
+            width: 100%;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            transition: background var(--transition-fast);
+            display: flex;
+            align-items: center;
+        }
+
+        .list-card .card-content {
+            padding-right: 2.5rem;
+            -webkit-tap-highlight-color: transparent;
+            flex-grow: 1;
+        }
+
+        #page-oraciones .list-card .card-content {
+            cursor: pointer;
+        }
+
+        .list-card:hover {
+            background: rgba(255,255,255,0.7);
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-icon .fa-heart {
+            font-size: 1.75rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-icon .fa-heart.fa-regular {
+            color: var(--color-secondary);
+            opacity: 0.7;
+        }
+
+        .card-icon .fa-heart.fa-solid {
+            color: var(--color-favorite);
+            text-shadow: 0 0 15px var(--favorite-glow);
+            transform: scale(1.1);
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1.1); }
+        }
+
+        .card-icon .fa-heart.animate {
+            animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .full-text {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-slow), margin-top var(--transition-slow);
+        }
+
+        .full-text p {
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .list-card.expanded .full-text {
+            max-height: 1000px;
+            margin-top: var(--spacing-md);
+        }
+
+        /* ===========================================
+            STICKY HEADER FOR PRAYERS PAGE (SECCIÓN MEJORADA)
+            =========================================== */
+        .prayers-sticky-header {
+            position: sticky;
+            top: -1px; /* Evita problemas de renderizado en algunos navegadores */
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: var(--spacing-lg);
+            margin: calc(-1 * var(--spacing-lg)); /* Compensa el padding de page-content */
+            margin-bottom: var(--spacing-lg);
+            width: 100vw;
+            transition: all var(--transition-normal);
+        }
+
+        .prayers-sticky-header.scrolled {
+            padding-top: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-md);
+            background: rgba(231, 248, 242, 0.85); /* Un fondo ligeramente más opaco al hacer scroll */
+        }
+
+        .prayers-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+            transition: all var(--transition-normal);
+        }
+
+        .prayers-title-section {
+            flex: 1;
+            min-width: 0;
+            transition: all var(--transition-normal);
+        }
+
+        .prayers-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+            transition: all var(--transition-normal);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .prayers-sticky-header.scrolled .prayers-title {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0;
+        }
+
+        .prayers-subtitle {
+            color: var(--color-secondary);
+            font-size: var(--font-size-sm);
+            transition: all var(--transition-normal);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .prayers-sticky-header.scrolled .prayers-subtitle {
+            /* En lugar de ocultarlo, lo desvanecemos */
+            opacity: 0;
+            height: 0;
+            margin: 0;
+        }
+        
+        /* --- NUEVO --- BOTÓN DE BÚSQUEDA */
+        .search-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%; /* Círculo completo */
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--color-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0; /* Evita que se encoja */
+        }
+        .search-toggle-btn:hover {
+            background: var(--color-background);
+            color: var(--color-primary);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-sm);
+        }
+        .search-toggle-btn i {
+            font-size: var(--font-size-lg);
+        }
+
+        /* --- NUEVO --- SECCIÓN DE BÚSQUEDA */
+        .prayers-search-section {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all var(--transition-normal);
+            margin-top: 0;
+        }
+        .prayers-search-section.active {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: var(--spacing-md);
+        }
+        .search-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-radius: var(--radius-md);
+        }
+        .search-bar i {
+            position: absolute;
+            left: var(--spacing-lg);
+            color: var(--color-secondary);
+            pointer-events: none;
+        }
+        .search-bar input {
+            background: var(--color-background);
+            border: 1px solid transparent;
+            outline: none;
+            width: 100%;
+            height: 50px;
+            font-size: var(--font-size-base);
+            font-family: var(--font-family);
+            color: var(--color-primary);
+            padding-left: calc(var(--spacing-lg) + var(--spacing-xl));
+            padding-right: 50px; /* Space for close button */
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+         .search-bar input:focus {
+            border-color: var(--color-primary);
+        }
+        .search-close-btn {
+            position: absolute;
+            right: var(--spacing-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--color-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .search-close-btn:hover {
+            background: rgba(0,0,0,0.1);
+        }
+
+
+        /* --- MODIFICADO --- CATEGORÍAS EN EL ENCABEZADO FIJO */
+        .prayers-categories-section {
+            width: 100%;
+            margin-top: var(--spacing-lg);
+            transition: all var(--transition-normal);
+        }
+
+        .prayers-sticky-header.scrolled .prayers-categories-section {
+            margin-top: var(--spacing-sm);
+        }
+        
+        /* ¡CAMBIO CLAVE! Habilitamos el scroll horizontal */
+        .prayers-sticky-header .category-filters {
+            display: flex;
+            align-items: center; /* Alineación vertical */
+            flex-wrap: nowrap; /* Evita que los elementos salten a la siguiente línea */
+            overflow-x: auto;  /* Permite el scroll horizontal */
+            -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+            gap: 0.75rem;
+            
+            /* Ocultamos la barra de scroll visualmente */
+            scrollbar-width: none; /* Para Firefox */
+            -ms-overflow-style: none; /* Para Internet Explorer 10+ */
+        }
+
+        /* Ocultamos la barra de scroll para Chrome, Safari y Opera */
+        .prayers-sticky-header .category-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .prayers-sticky-header .category-pill {
+            flex-shrink: 0; /* Evita que las píldoras se encojan */
+            margin: 0;
+            padding: 0.6rem 1.2rem;
+            min-height: 44px;
+            transition: all var(--transition-fast);
+        }
+
+        /* Efecto hover mejorado */
+        .prayers-sticky-header .category-pill:hover {
+            transform: translateY(-2px); /* Eleva la píldora ligeramente */
+            box-shadow: var(--shadow-sm);
+        }
+
+        .prayers-sticky-header.scrolled .category-filters {
+            gap: 0.5rem; /* Mantenemos un espaciado consistente */
+        }
+        .category-pill {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-secondary);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            transition: all var(--transition-fast);
+        }
+        .category-pill:hover {
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--color-primary);
+        }
+        .category-pill.active {
+            background: var(--color-background);
+            color: #0952f6;
+            box-shadow: var(--shadow-sm);
+            border-color: transparent;
+        }
+
+        /* --- MODIFICADO --- AJUSTES RESPONSIVE PARA EL ENCABEZADO FIJO */
+        @media (max-width: 767px) {
+            .prayers-sticky-header {
+                padding: var(--spacing-md);
+                margin: calc(-1 * var(--spacing-md));
+                margin-bottom: var(--spacing-md);
+            }
+
+            .prayers-sticky-header.scrolled {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+
+            /* ¡CAMBIO CLAVE! Mantenemos el layout en fila siempre */
+            .prayers-header-content {
+                flex-direction: row; /* Siempre será una fila */
+                align-items: center; /* Centramos verticalmente */
+            }
+
+            .prayers-title-section {
+                text-align: left; /* Título alineado a la izquierda */
+                flex-grow: 1; /* Permite que el título ocupe el espacio disponible */
+            }
+
+            .prayers-title {
+                font-size: var(--font-size-xl); /* Un poco más pequeño para empezar */
+            }
+
+            .prayers-sticky-header.scrolled .prayers-title {
+                font-size: var(--font-size-lg);
+            }
+        }
+        
+        .list-card.hidden {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <nav class="main-nav glassy">
+              <a class="nav-item active" data-target="page-inicio"><i class="fa-solid fa-house"></i><span class="nav-text">Inicio</span></a>
+              <a class="nav-item" data-target="page-lecturas"><i class="fa-solid fa-book-open-reader"></i><span class="nav-text">Lecturas</span></a>
+              <a class="nav-item" data-target="page-oraciones"><i class="fa-solid fa-cross"></i><span class="nav-text">Oraciones</span></a>
+        </nav>
+        <div class="main-content-wrapper">
+            <main class="page-content active" id="page-inicio" data-color="var(--bg-inicio)"><div class="page-header"><h2>Bienvenido a Apostol</h2><p>Tu compañero espiritual católico para el día a día.</p></div></main>
+            <main class="page-content" id="page-lecturas" data-color="var(--bg-lecturas)"><div class="page-header"><h2>Lecturas del Día</h2><p>Viernes, 29 de Agosto de 2025</p></div><div class="content-card-wrapper"><div class="content-card glassy"><h3>Primera Lectura</h3><p><strong>Lectura de la primera carta del apóstol san Pablo...</strong></p></div></div></main>
+            
+            <main class="page-content" id="page-oraciones" data-color="var(--bg-oraciones)">
+                
+                <div class="prayers-sticky-header" id="prayersStickyHeader">
+                    <div class="prayers-header-content">
+                        <div class="prayers-title-section">
+                            <h2 class="prayers-title">Oraciones</h2>
+                            <p class="prayers-subtitle">Encuentra oraciones para cada momento.</p>
+                        </div>
+                        <button class="search-toggle-btn" id="searchToggleBtn" title="Buscar oraciones">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+
+                    <div class="prayers-search-section" id="prayersSearchSection">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="prayer-search-input" placeholder="Buscar por nombre...">
+                            <button class="search-close-btn" id="searchCloseBtn" title="Cerrar búsqueda">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="prayers-categories-section">
+                        <div class="category-filters">
+                            <button class="category-pill active" data-category="all">Todas</button>
+                            <button class="category-pill" data-category="basic">Básicas</button>
+                            <button class="category-pill" data-category="marian">Marianas</button>
+                            <button class="category-pill" data-category="healing">Sanación</button>
+                            <button class="category-pill" data-category="other">Otras</button>
+                            <button class="category-pill" data-category="saints">Santos</button>
+                            <button class="category-pill" data-category="liturgy">Litúrgicas</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-card-wrapper" id="prayers-list">
+                    <div class="list-card glassy" data-category="basic"><div class="card-content"><h3>Padre Nuestro</h3><p>La oración que Jesús nos enseñó.</p><div class="full-text"><p>Padre nuestro que estás en el cielo...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="marian"><div class="card-content"><h3>Ave María</h3><p>Oración a la Santísima Virgen María.</p><div class="full-text"><p>Dios te salve, María...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="basic"><div class="card-content"><h3>Gloria</h3><p>Doxología a la Santísima Trinidad.</p><div class="full-text"><p>Gloria al Padre, y al Hijo...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="marian"><div class="card-content"><h3>La Salve</h3><p>Oración de alabanza a María.</p><div class="full-text"><p>Dios te salve, Reina y Madre...</p></div></div><div class="card-icon"><i class="fa-solid fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="healing"><div class="card-content"><h3>Oración por los Enfermos</h3><p>Petición de sanación y fortaleza.</p><div class="full-text"><p>Señor, Padre Santo...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                    <div class="list-card glassy" data-category="other"><div class="card-content"><h3>Alma de Cristo</h3><p>Oración de San Ignacio de Loyola.</p><div class="full-text"><p>Alma de Cristo, santifícame...</p></div></div><div class="card-icon"><i class="fa-regular fa-heart"></i></div></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    
+    // --- NAVEGACIÓN ---
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page-content');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = item.getAttribute('data-target');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            navItems.forEach(item => item.classList.remove('active'));
+
+            const targetPage = document.getElementById(targetId);
+            const targetNavItem = document.querySelector(`.nav-item[data-target="${targetId}"]`);
+
+            if (targetPage && targetNavItem) {
+                targetPage.classList.add('active');
+                targetNavItem.classList.add('active');
+                document.body.style.background = targetPage.dataset.color || 'var(--bg-inicio)';
+            }
+        });
+    });
+
+    // --- FAVORITOS ---
+    document.querySelectorAll('.card-icon .fa-heart').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isFavorited = icon.classList.toggle('fa-solid');
+            icon.classList.toggle('fa-regular', !isFavorited);
+            if (isFavorited) {
+                icon.classList.add('animate');
+                icon.addEventListener('animationend', () => icon.classList.remove('animate'), { once: true });
+            }
+        });
+    });
+
+
+    // --- LÓGICA DE LA PÁGINA DE ORACIONES (MEJORADA) ---
+    const prayersPage = document.getElementById('page-oraciones');
+    if (prayersPage) {
+        const prayerCardContents = prayersPage.querySelectorAll('.card-content');
+        const searchInput = document.getElementById('prayer-search-input');
+        const categoryPills = prayersPage.querySelectorAll('.category-pill');
+        const prayerCards = prayersPage.querySelectorAll('#prayers-list .list-card');
+        const stickyHeader = document.getElementById('prayersStickyHeader');
+        const searchToggleBtn = document.getElementById('searchToggleBtn');
+        const searchCloseBtn = document.getElementById('searchCloseBtn');
+        const searchSection = document.getElementById('prayersSearchSection');
+
+        // Expandir/colapsar oración
+        prayerCardContents.forEach(content => {
+            content.addEventListener('click', () => {
+                content.closest('.list-card').classList.toggle('expanded');
+            });
+        });
+
+        // Abrir/Cerrar sección de búsqueda
+        searchToggleBtn.addEventListener('click', () => searchSection.classList.toggle('active'));
+        searchCloseBtn.addEventListener('click', () => {
+            searchSection.classList.remove('active');
+            searchInput.value = '';
+            filterPrayers();
+        });
+
+        // Lógica de filtrado
+        function filterPrayers() {
+            const searchText = searchInput.value.toLowerCase();
+            const activeCategory = prayersPage.querySelector('.category-pill.active').dataset.category;
+            prayerCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const category = card.dataset.category;
+                const searchMatch = title.includes(searchText);
+                const categoryMatch = activeCategory === 'all' || category === activeCategory;
+                card.classList.toggle('hidden', !(searchMatch && categoryMatch));
+            });
+        }
+
+        searchInput.addEventListener('input', filterPrayers);
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                prayersPage.querySelector('.category-pill.active').classList.remove('active');
+                pill.classList.add('active');
+                filterPrayers();
+            });
+        });
+
+        // Lógica de scroll para el encabezado
+        function handlePrayersScroll() {
+            if (!prayersPage || !stickyHeader) return;
+            
+            // --- MODIFICADO --- Umbral de scroll ajustado
+            const scrollThreshold = 50; 
+
+            if (prayersPage.scrollTop > scrollThreshold) {
+                stickyHeader.classList.add('scrolled');
+            } else {
+                stickyHeader.classList.remove('scrolled');
+            }
+        }
+        
+        prayersPage.addEventListener('scroll', handlePrayersScroll);
+    }
+});
+</script>
+</body>
+</html>
+
+```</body>
+</html>
