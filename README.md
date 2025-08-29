@@ -1,11 +1,11 @@
 # Apostol - Aplicación Web Modular
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub last commit](https://img.shields.io/github/last-commit/tu-usuario/ApostolD3)](https://github.com/tu-usuario/ApostolD3/commits)
-[![GitHub repo size](https://img.shields.io/github/repo-size/tu-usuario/ApostolD3)](https://github.com/tu-usuario/ApostolD3)
+[![GitHub last commit](https://img.shields.io/github/last-commit/spastorr/Apostol)](https://github.com/spastorr/Apostol/commits)
+[![GitHub repo size](https://img.shields.io/github/repo-size/spastorr/Apostol)](https://github.com/spastorr/Apostol)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-blue.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Responsive](https://img.shields.io/badge/Responsive-100%25-green.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries)
-[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4%EF%B8%8F-red.svg)](https://github.com/)
+[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4%EF%B8%8F-red.svg)](https://github.com/spastorr/Apostol)
 
 > **Apostol** es una aplicación web católica de código abierto diseñada para el acompañamiento espiritual diario. Construida con una arquitectura modular en JavaScript puro, ofrece una experiencia de usuario moderna, rápida y totalmente responsiva.
 
@@ -101,7 +101,7 @@
 ### 📁 Arquitectura Modular Actual
 
 ```
-ApostolD3/
+Apostol/
 ├── index.html              # HTML principal con todas las páginas
 ├── css/                    # Sistema CSS modular completo
 │   ├── main.css           # Punto de entrada que importa todo
@@ -333,8 +333,8 @@ function initializeApp() {
 
 <div align="center">
 
-[![Demo](https://img.shields.io/badge/🌐_Demo-Ver%20en%20Línea-blue?style=for-the-badge)](https://tu-usuario.github.io/ApostolD3/)
-[![Deploy to Netlify](https://img.shields.io/badge/Deploy%20to-Netlify-00C46A?style=for-the-badge&logo=netlify&logoColor=white)](https://app.netlify.com/start/deploy?repository=https://github.com/tu-usuario/ApostolD3)
+[![Demo](https://img.shields.io/badge/🌐_Demo-Ver%20en%20Línea-blue?style=for-the-badge)](https://spastorr.github.io/Apostol/)
+[![Deploy to Netlify](https://img.shields.io/badge/Deploy%20to-Netlify-00C46A?style=for-the-badge&logo=netlify&logoColor=white)](https://app.netlify.com/start/deploy?repository=https://github.com/spastorr/Apostol)
 
 </div>
 
@@ -354,14 +354,14 @@ function initializeApp() {
 1. Sube tu repositorio a GitHub
 2. Ve a Settings → Pages
 3. Selecciona "main branch" como source
-4. ¡Tu demo estará disponible en https://tu-usuario.github.io/ApostolD3!
+4. ¡Tu demo estará disponible en https://spastorr.github.io/Apostol!
 ```
 
 #### Opción 2: Netlify (Gratis)
 ```bash
 1. Conecta tu repositorio de GitHub a Netlify
 2. Netlify detectará automáticamente los archivos estáticos
-3. Obtén una URL personalizada (ej: https://apostol-demo.netlify.app)
+3. Obtén una URL personalizada (ej: https://apostol-spastorr.netlify.app)
 ```
 
 #### Opción 3: Vercel (Gratis)
@@ -388,10 +388,10 @@ function initializeApp() {
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/tu-usuario/ApostolD3.git
+git clone https://github.com/spastorr/Apostol.git
 
 # 2. Entrar al directorio del proyecto
-cd ApostolD3
+cd Apostol
 
 # 3. Ejecutar con cualquier servidor local
 # Opción A: Usando Python (viene preinstalado en la mayoría de sistemas)
@@ -434,7 +434,7 @@ php -S localhost:8000
 ### 📁 Estructura de Archivos Después de la Instalación
 
 ```
-ApostolD3/
+Apostol/
 ├── index.html          # Archivo principal de la aplicación
 ├── css/               # Hojas de estilo modulares
 │   ├── main.css       # Punto de entrada CSS
@@ -576,7 +576,7 @@ const CONFIG = {
 # Haz clic en el botón "Fork" en GitHub
 
 # 2. Clonar tu fork
-git clone https://github.com/tu-usuario/ApostolD3.git
+git clone https://github.com/tu-usuario/Apostol.git
 
 # 3. Crear una rama para tu contribución
 git checkout -b feature/nueva-funcionalidad
@@ -588,7 +588,7 @@ npm install
 #### 2. Tipos de Contribuciones
 
 **🐛 Reportar Bugs**
-- Usa la pestaña [Issues](https://github.com/tu-usuario/ApostolD3/issues) de GitHub
+- Usa la pestaña [Issues](https://github.com/spastorr/Apostol/issues) de GitHub
 - Describe el problema con pasos para reproducirlo
 - Incluye información de tu navegador y sistema operativo
 
